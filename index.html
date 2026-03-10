@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Applied Intuition — Global Mobility</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f4f5f7;
+  --s1: #ffffff;
+  --s2: #f8f9fb;
+  --s3: #f0f1f4;
+  --b1: #e2e5ec;
+  --b2: #d0d4de;
+  --text: #1a1d23;
+  --dim: #5a6378;
+  --muted: #8c93a6;
+  --ghost: #e8eaef;
+  --blue: #2563eb;
+  --blue2: #1d4ed8;
+  --indigo: #6366f1;
+  --green: #059669;
+  --yellow: #d97706;
+  --orange: #ea580c;
+  --red: #dc2626;
+  --teal: #0891b2;
+  --pink: #a21caf;
+  --sand: #92400e;
+  --r: 8px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;line-height:1.5;min-height:100vh}
+body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 70% 50% at 15% -5%,rgba(37,99,235,.04) 0%,transparent 55%),radial-gradient(ellipse 50% 40% at 90% 105%,rgba(99,102,241,.03) 0%,transparent 50%);pointer-events:none;z-index:0}
+.page{position:relative;z-index:1;max-width:1640px;margin:0 auto;padding:0 24px 80px}
+
+/* HEADER */
+.hdr{display:flex;align-items:flex-end;justify-content:space-between;padding:22px 0 18px;border-bottom:1px solid var(--b1);margin-bottom:18px;gap:16px;flex-wrap:wrap}
+.hdr-l{display:flex;align-items:center;gap:14px}
+.logo{width:34px;height:34px;background:linear-gradient(135deg,var(--blue2),var(--indigo));border-radius:7px;display:flex;align-items:center;justify-content:center;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:800;color:#fff;flex-shrink:0}
+.eye{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);margin-bottom:4px}
+.h1{font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.h1 span{color:var(--blue)}
+.hmeta{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--dim);margin-top:4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ldot{display:inline-block;width:6px;height:6px;background:var(--green);border-radius:50%;animation:blink 2.2s infinite}
+@keyframes blink{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(31,212,160,.5)}50%{opacity:.7;box-shadow:0 0 0 4px rgba(31,212,160,0)}}
+.sep{color:var(--muted)}
+.chips{display:flex;gap:5px;flex-wrap:wrap}
+.chip{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.07em;text-transform:uppercase;padding:5px 11px;border-radius:4px;border:1px solid var(--b2);background:var(--s1);color:var(--dim);cursor:pointer;transition:all .15s}
+.chip:hover,.chip.on{border-color:var(--blue);color:var(--blue);background:rgba(77,142,245,.08)}
+.chip.urg.on{border-color:var(--red);color:var(--red);background:rgba(240,69,69,.08)}
+
+/* ALERTS */
+.alerts{background:rgba(220,38,38,.05);border:1px solid rgba(220,38,38,.2);border-radius:var(--r);padding:11px 16px;margin-bottom:16px;display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap;animation:up .4s ease both}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.albl{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--red);white-space:nowrap;padding-top:2px;flex-shrink:0}
+.alist{display:flex;flex-wrap:wrap;gap:5px 18px}
+.ap{font-size:11.5px;color:var(--text);display:flex;align-items:center;gap:5px;cursor:pointer}
+.ap::before{content:'›';color:var(--red);font-size:13px;font-weight:700}
+.ap em{color:var(--dim);font-style:normal;font-size:10.5px}
+.ap:hover{color:var(--red)}
+
+/* KPI */
+.krow{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;margin-bottom:16px}
+.kpi{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r);padding:13px 15px;position:relative;overflow:hidden;animation:up .4s ease both;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.kpi::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;border-radius:var(--r) var(--r) 0 0}
+.kl{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.kv{font-family:'Plus Jakarta Sans',sans-serif;font-size:28px;font-weight:800;letter-spacing:-.03em;line-height:1;margin-bottom:4px}
+.kn{font-size:11px;color:var(--dim)}.kn strong{color:var(--text);font-weight:600}
+.k-bl::before{background:var(--blue)}.k-bl .kv{color:var(--blue)}
+.k-rd::before{background:var(--red)}.k-rd .kv{color:var(--red)}
+.k-yw::before{background:var(--yellow)}.k-yw .kv{color:var(--yellow)}
+.k-gn::before{background:var(--green)}.k-gn .kv{color:var(--green)}
+.k-pu::before{background:var(--indigo)}.k-pu .kv{color:var(--indigo)}
+.k-or::before{background:var(--orange)}.k-or .kv{color:var(--orange)}
+.k-tl::before{background:var(--teal)}.k-tl .kv{color:var(--teal)}
+
+/* LAYOUT */
+.layout{display:grid;grid-template-columns:1fr 310px;gap:14px;margin-bottom:14px}
+.layout2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rcol{display:flex;flex-direction:column;gap:12px}
+
+/* CARD */
+.card{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r);overflow:hidden;animation:up .45s ease both;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.ch{display:flex;align-items:center;justify-content:space-between;padding:13px 17px 0;margin-bottom:10px}
+.ct{font-family:'Plus Jakarta Sans',sans-serif;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;display:flex;align-items:center;gap:7px}
+.badge{font-family:'JetBrains Mono',monospace;font-size:9px;background:var(--s3);border:1px solid var(--b2);color:var(--muted);padding:1px 7px;border-radius:20px}
+.cm{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--muted);cursor:pointer}
+.cm:hover{color:var(--blue)}
+
+/* TABS */
+.tabs{display:flex;border-bottom:1px solid var(--b1);padding:0 17px;overflow-x:auto}
+.tab{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.09em;text-transform:uppercase;padding:10px 11px 9px;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .15s;white-space:nowrap}
+.tab:hover{color:var(--text)}
+.tab.on{color:var(--blue);border-bottom-color:var(--blue)}
+.tp{display:none}.tp.on{display:block}
+
+/* TABLE */
+.tw{overflow-x:auto;max-height:540px;overflow-y:auto}
+table{width:100%;border-collapse:collapse}
+thead th{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:8px 12px;text-align:left;border-bottom:1px solid var(--b1);background:var(--s1);position:sticky;top:0;white-space:nowrap;z-index:2}
+tbody tr{border-bottom:1px solid var(--b1);cursor:pointer;transition:background .12s}
+tbody tr:last-child{border-bottom:none}
+tbody tr:hover{background:var(--s2)}
+td{padding:9px 12px;vertical-align:middle}
+.en{font-weight:500;font-size:12.5px;color:var(--text)}
+.er{font-size:11px;color:var(--muted);margin-top:1px}
+
+/* VISA TAGS */
+.vt{font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:500;padding:2px 7px;border-radius:4px;white-space:nowrap;display:inline-block}
+.v-h1b{background:rgba(37,99,235,.1);color:#1d4ed8;border:1px solid rgba(37,99,235,.25)}
+.v-tn{background:rgba(5,150,105,.1);color:#065f46;border:1px solid rgba(5,150,105,.25)}
+.v-o1{background:rgba(217,119,6,.1);color:#92400e;border:1px solid rgba(217,119,6,.25)}
+.v-gc{background:rgba(8,145,178,.1);color:#164e63;border:1px solid rgba(8,145,178,.25)}
+.v-l1{background:rgba(99,102,241,.1);color:#3730a3;border:1px solid rgba(99,102,241,.28)}
+.v-f{background:rgba(99,102,241,.08);color:#4338ca;border:1px solid rgba(99,102,241,.2)}
+.v-jp{background:rgba(162,28,175,.08);color:#6b21a8;border:1px solid rgba(162,28,175,.2)}
+.v-de{background:rgba(234,88,12,.08);color:#9a3412;border:1px solid rgba(234,88,12,.2)}
+.v-sa{background:rgba(146,64,14,.08);color:#78350f;border:1px solid rgba(146,64,14,.2)}
+.v-uk{background:rgba(220,38,38,.08);color:#991b1b;border:1px solid rgba(220,38,38,.2)}
+.v-eu{background:rgba(37,99,235,.08);color:#1e40af;border:1px solid rgba(37,99,235,.2)}
+
+/* STATUS PILLS */
+.sp{font-family:'JetBrains Mono',monospace;font-size:9.5px;padding:2px 8px;border-radius:20px;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.sp::before{content:'';width:5px;height:5px;border-radius:50%;flex-shrink:0}
+.s-act{background:rgba(37,99,235,.08);color:#1d4ed8;border:1px solid rgba(37,99,235,.2)}.s-act::before{background:#2563eb}
+.s-pen{background:rgba(217,119,6,.08);color:#b45309;border:1px solid rgba(217,119,6,.2)}.s-pen::before{background:#d97706}
+.s-rfe{background:rgba(220,38,38,.08);color:#b91c1c;border:1px solid rgba(220,38,38,.2)}.s-rfe::before{background:#dc2626;animation:blink 1.5s infinite}
+.s-don{background:rgba(5,150,105,.08);color:#065f46;border:1px solid rgba(5,150,105,.2)}.s-don::before{background:#059669}
+.s-pre{background:rgba(99,102,241,.08);color:#4338ca;border:1px solid rgba(99,102,241,.2)}.s-pre::before{background:#6366f1}
+.s-stl{background:rgba(234,88,12,.08);color:#c2410c;border:1px solid rgba(234,88,12,.2)}.s-stl::before{background:#ea580c;animation:blink 2s infinite}
+.s-urg{background:rgba(220,38,38,.1);color:#b91c1c;border:1px solid rgba(220,38,38,.25)}.s-urg::before{background:#dc2626;animation:blink 1.5s infinite}
+
+/* FLAGS / DATES */
+.fl{font-size:10.5px;display:flex;align-items:center;gap:3px;white-space:nowrap}
+.fr{color:var(--red)}.fy{color:var(--yellow)}.fo{color:var(--orange)}.fd{color:var(--muted)}.fg{color:var(--green)}.ft{color:var(--teal)}
+.dt{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--dim);white-space:nowrap}
+.dt.warn{color:var(--yellow)}.dt.hot{color:var(--red)}.dt.ok{color:var(--green)}
+.ctag{font-size:11px;color:var(--dim);white-space:nowrap}
+
+/* EXPIRY CARDS */
+.expiry-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;padding:0 17px 14px}
+.exp-card{background:var(--s2);border-radius:6px;padding:10px 12px;border:1px solid var(--b2);position:relative;overflow:hidden;cursor:pointer;transition:border-color .15s}
+.exp-card:hover{border-color:var(--b1)}
+.exp-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%}
+.exp-critical::before{background:var(--red)}.exp-critical{border-color:rgba(240,69,69,.3)}
+.exp-urgent::before{background:var(--orange)}.exp-urgent{border-color:rgba(245,124,53,.25)}
+.exp-warn::before{background:var(--yellow)}.exp-warn{border-color:rgba(245,197,32,.2)}
+.exp-ok::before{background:var(--green)}.exp-ok{border-color:rgba(31,212,160,.12)}
+.exp-unknown::before{background:var(--muted)}
+.exp-name{font-size:11.5px;font-weight:500;color:var(--text);margin-bottom:1px}
+.exp-type{font-family:'JetBrains Mono',monospace;font-size:8.5px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.exp-count{font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1;margin-bottom:2px}
+.exp-critical .exp-count{color:var(--red)}
+.exp-urgent .exp-count{color:var(--orange)}
+.exp-warn .exp-count{color:var(--yellow)}
+.exp-ok .exp-count{color:var(--green)}
+.exp-unknown .exp-count{color:var(--muted)}
+.exp-date{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--dim)}
+.exp-action{font-size:10px;color:var(--muted);margin-top:4px;border-top:1px solid var(--b1);padding-top:4px}
+.exp-bar-wrap{height:2px;background:var(--ghost);border-radius:2px;margin:4px 0 2px;overflow:hidden}
+.exp-bar{height:100%;border-radius:2px}
+
+/* MINI LISTS */
+.mlist{padding:3px 17px 12px}
+.mrow{display:flex;align-items:center;gap:9px;padding:7px 0;border-bottom:1px solid var(--b1)}
+.mrow:last-child{border-bottom:none}
+.mdot{width:7px;height:7px;border-radius:2px;flex-shrink:0}
+.mlbl{flex:1;font-size:12px;color:var(--text)}
+.mbw{width:70px;height:3px;background:var(--ghost);border-radius:2px;overflow:hidden}
+.mb{height:100%;border-radius:2px}
+.mnum{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--dim);min-width:18px;text-align:right}
+
+/* ACTIVITY */
+.alist2{padding:3px 17px 12px}
+.arow{display:flex;gap:9px;padding:8px 0;border-bottom:1px solid var(--b1)}
+.arow:last-child{border-bottom:none}
+.adot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:4px}
+.ab{flex:1}
+.at{font-size:11.5px;color:var(--text);line-height:1.4}
+.at strong{font-weight:600}
+.am{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--muted);margin-top:2px}
+
+/* PROCESSING TIMES */
+.prow{display:flex;align-items:center;gap:9px;padding:7px 17px;border-bottom:1px solid var(--b1)}
+.prow:last-child{border-bottom:none}
+.plbl{flex:1;font-size:11.5px;color:var(--text)}
+.pbw{width:65px;height:3px;background:var(--ghost);border-radius:2px;overflow:hidden}
+.pb{height:100%;border-radius:2px}
+.pval{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--dim);min-width:80px;text-align:right}
+
+/* STALLED */
+.stbl{padding:0}
+.srow{display:flex;align-items:flex-start;gap:10px;padding:10px 17px;border-bottom:1px solid var(--b1)}
+.srow:last-child{border-bottom:none}
+.sname{font-size:12px;font-weight:500;color:var(--text);white-space:nowrap}
+.ssub{font-size:10.5px;color:var(--muted);margin-top:1px}
+.sissue{flex:1;font-size:11px;color:var(--dim)}
+.sdate{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);white-space:nowrap}
+.saction{font-size:11px;color:var(--dim);white-space:nowrap;text-align:right}
+
+/* JIRA */
+.jira-ticket{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--teal);white-space:nowrap}
+.jsync{font-family:'JetBrains Mono',monospace;font-size:9px;padding:2px 6px;border-radius:3px;white-space:nowrap}
+.js-m{background:rgba(31,212,160,.1);color:var(--green);border:1px solid rgba(31,212,160,.2)}
+.js-o{background:rgba(245,197,32,.1);color:var(--yellow);border:1px solid rgba(245,197,32,.2)}
+.js-g{background:rgba(240,69,69,.1);color:var(--red);border:1px solid rgba(240,69,69,.2)}
+.jpill{font-family:'JetBrains Mono',monospace;font-size:9px;padding:1px 6px;border-radius:3px;border:1px solid var(--b2);color:var(--muted);background:var(--s2)}
+
+/* FOOTER */
+footer{margin-top:24px;padding-top:14px;border-top:1px solid var(--b1);display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--muted);flex-wrap:wrap;gap:8px}
+
+::-webkit-scrollbar{width:3px;height:3px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--b2);border-radius:2px}
+
+@media(max-width:1200px){
+  .krow{grid-template-columns:repeat(3,1fr)}
+  .layout{grid-template-columns:1fr}
+  .layout2{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- PASSWORD GATE -->
+<div id="gate" style="position:fixed;inset:0;background:#f4f5f7;z-index:9999;display:flex;align-items:center;justify-content:center">
+  <div style="width:340px;text-align:center">
+    <div style="width:42px;height:42px;background:linear-gradient(135deg,#2a5fd6,#6b5cf5);border-radius:9px;display:flex;align-items:center;justify-content:center;font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;font-weight:800;color:#fff;margin:0 auto 20px">AI</div>
+    <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:18px;font-weight:800;letter-spacing:-.02em;color:#dde3f2;margin-bottom:4px">Global Mobility <span style="color:#4d8ef5">&</span> Immigration</div>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#404d68;margin-bottom:32px">Applied Intuition · People Operations</div>
+    <input id="pw-input" type="password" placeholder="Enter access code" autocomplete="off"
+      style="width:100%;background:#0c0f17;border:1px solid #232c42;border-radius:6px;padding:12px 16px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#dde3f2;outline:none;margin-bottom:10px;box-sizing:border-box;transition:border-color .15s"
+      onkeydown="if(event.key==='Enter')checkPw()"
+      onfocus="this.style.borderColor='#4d8ef5'"
+      onblur="this.style.borderColor='#232c42'">
+    <div id="pw-err" style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#f04545;margin-bottom:10px;min-height:16px"></div>
+    <button onclick="checkPw()"
+      style="width:100%;background:linear-gradient(135deg,#2a5fd6,#6b5cf5);border:none;border-radius:6px;padding:12px;font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:700;color:#fff;cursor:pointer;letter-spacing:.03em">
+      Access Dashboard
+    </button>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:9.5px;color:#252f48;margin-top:20px">Confidential · Internal Use Only</div>
+  </div>
+</div>
+
+<script>
+// ── SET YOUR PASSWORD HERE ──────────────────────────
+const ACCESS_CODE = 'mobility2026';
+// ───────────────────────────────────────────────────
+function checkPw() {
+  const val = document.getElementById('pw-input').value;
+  if (val === ACCESS_CODE) {
+    document.getElementById('gate').style.display = 'none';
+  } else {
+    const err = document.getElementById('pw-err');
+    err.textContent = 'Incorrect access code';
+    document.getElementById('pw-input').style.borderColor = '#f04545';
+    document.getElementById('pw-input').value = '';
+    setTimeout(() => { err.textContent = ''; document.getElementById('pw-input').style.borderColor = '#232c42'; }, 2500);
+  }
+}
+</script>
+
+<div class="page">
+
+<!-- HEADER -->
+<header class="hdr">
+  <div class="hdr-l">
+    <div class="logo">AI</div>
+    <div>
+      <div class="eye">Applied Intuition · People Operations</div>
+      <div class="h1">Global Mobility <span>&</span> Immigration</div>
+      <div class="hmeta">
+        <span><span class="ldot"></span> Live</span>
+        <span class="sep">·</span>
+        <span>10 Mar 2026</span>
+        <span class="sep">·</span>
+        <span>Sources: Tracker CSV · Gmail (immigration@ + aileen@) · Fragomen Connect · Jira PEOPLE-</span>
+        <span class="sep">·</span>
+        <span>Counsel: Fragomen · Milstein (phasing out)</span>
+      </div>
+    </div>
+  </div>
+  <div class="chips">
+    <div class="chip on" onclick="filterTable('all',this)">All</div>
+    <div class="chip" onclick="filterTable('us',this)">US Visas</div>
+    <div class="chip" onclick="filterTable('intl',this)">International</div>
+    <div class="chip" onclick="filterTable('gc',this)">Green Card</div>
+    <div class="chip" onclick="filterTable('f',this)">F / OPT</div>
+    <div class="chip urg" onclick="filterTable('urgent',this)">⚑ Urgent</div>
+    <div class="chip" onclick="filterTable('noimport',this)">⚠ Not Imported</div>
+    <div class="chip" onclick="filterTable('expiring',this)" style="border-color:rgba(245,197,32,.35);color:var(--yellow)">⏱ Expiring</div>
+  </div>
+</header>
+
+<!-- ALERTS -->
+<div class="alerts">
+  <div class="albl">⚑ Action Required</div>
+  <div class="alist">
+    <div class="ap">Bidnichenko, Oleksii — H-1B RFE: USCIS requesting maintenance of status docs <em>Fragomen waiting</em></div>
+    <div class="ap">El-Assad, Alexandre — H-1B NOID: Milstein responding end of week <em>Mar 25 deadline</em></div>
+    <div class="ap">Park, Hyung Jin — O-1 docs ready for signature in Fragomen Connect <em>URGENT</em></div>
+    <div class="ap">Harris, Muhammad — TN filing today; I-94 status update needed <em>Filing now</em></div>
+    <div class="ap">Zhu, Jason — Japan COE URGENT: no expedite available, start date at risk <em>Fragomen</em></div>
+    <div class="ap">Meng, Depu — GC Assessment stalled, no update since Feb 27 <em>10d stale</em></div>
+    <div class="ap">Geng, Sibo — PERM JD blocked on manager (Sergey A.): 4th follow-up sent <em>Fragomen</em></div>
+    <div class="ap">Mao, Linda — PERM transcript: 6th follow-up sent, employee not responding <em>Fragomen</em></div>
+    <div class="ap">Lu, Mabel — Saudi Arabia BV rejected; SA rejection rate increasing <em>Fragomen</em></div>
+    <div class="ap">Kaneko, Toru — L-1 to USCIS this week; Apr 1 relocation TBD on visa appt <em>Time-sensitive</em></div>
+  </div>
+</div>
+
+<!-- KPI ROW -->
+<div class="krow">
+  <div class="kpi k-bl">
+    <div class="kl">Active Cases</div>
+    <div class="kv">106</div>
+    <div class="kn">From tracker <strong>Nov 2025 – Mar 2026</strong></div>
+  </div>
+  <div class="kpi k-rd">
+    <div class="kl">Needs Action</div>
+    <div class="kv">10</div>
+    <div class="kn"><strong>2 RFE/NOID</strong> · 8 stalled or urgent</div>
+  </div>
+  <div class="kpi k-yw">
+    <div class="kl">Not Imported Yet</div>
+    <div class="kv">47</div>
+    <div class="kn">Initiated but no Fragomen import</div>
+  </div>
+  <div class="kpi k-pu">
+    <div class="kl">No First Email</div>
+    <div class="kv">72</div>
+    <div class="kn">Imported but candidate not contacted</div>
+  </div>
+  <div class="kpi k-yw" id="kpi-exp">
+    <div class="kl">Expiring ≤90 Days</div>
+    <div class="kv" id="kpi-exp-v">—</div>
+    <div class="kn" id="kpi-exp-n">Calculating…</div>
+  </div>
+  <div class="kpi k-gn">
+    <div class="kl">Recent Approvals</div>
+    <div class="kv">4</div>
+    <div class="kn">Mehta · Yang · Kalva · Sung</div>
+  </div>
+</div>
+
+<!-- MAIN LAYOUT -->
+<div class="layout">
+
+  <!-- CASE TABLE -->
+  <div class="card">
+    <div class="tabs">
+      <div class="tab on" onclick="switchTab('tracker',this)">Tracker (106 cases)</div>
+      <div class="tab" onclick="switchTab('expiry',this)">⏱ Visa Expiry</div>
+      <div class="tab" onclick="switchTab('jira',this)">Jira PEOPLE-</div>
+      <div class="tab" onclick="switchTab('pipeline',this)">H-1B Pipeline</div>
+      <div class="tab" onclick="switchTab('perm',this)">PERM / Green Card</div>
+      <div class="tab" onclick="switchTab('intl',this)">International</div>
+    </div>
+
+    <!-- TRACKER TAB -->
+    <div class="tp on" id="tp-tracker">
+      <div style="padding:10px 17px 0;display:flex;align-items:center;gap:8px">
+        <div style="position:relative;flex:1;max-width:360px">
+          <span style="position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:13px;pointer-events:none">⌕</span>
+          <input id="tracker-search" type="text" placeholder="Search by name, visa, country, notes…"
+            oninput="searchTracker(this.value)"
+            style="width:100%;padding:7px 12px 7px 28px;background:var(--s2);border:1px solid var(--b2);border-radius:5px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text);outline:none;transition:border-color .15s"
+            onfocus="this.style.borderColor='var(--blue)'"
+            onblur="this.style.borderColor='var(--b2)'">
+        </div>
+        <span id="search-count" style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted)"></span>
+        <button onclick="clearSearch()" id="search-clear" style="display:none;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);background:none;border:1px solid var(--b2);border-radius:4px;padding:4px 9px;cursor:pointer" onmouseover="this.style.borderColor='var(--blue)'" onmouseout="this.style.borderColor='var(--b2)'">✕ Clear</button>
+      </div>
+      <div class="tw">
+        <table>
+          <thead>
+            <tr>
+              <th>Employee</th>
+              <th>Visa Type</th>
+              <th>Country</th>
+              <th>Initiated</th>
+              <th>Imported?</th>
+              <th>First Email?</th>
+              <th>Days Since Sub</th>
+              <th>Sub → Import</th>
+              <th>Expiry</th>
+              <th>Jira</th>
+              <th>Work Start</th>
+              <th>Counsel</th>
+              <th>Notes</th>
+              <th>Flag</th>
+            </tr>
+          </thead>
+          <tbody id="tracker-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- EXPIRY TAB -->
+    <div class="tp" id="tp-expiry">
+      <div style="padding:10px 17px 6px;display:flex;gap:14px;flex-wrap:wrap;font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted)">
+        <span><span style="display:inline-block;width:7px;height:7px;border-radius:2px;background:var(--red);margin-right:4px;vertical-align:middle"></span>Critical &lt;30d</span>
+        <span><span style="display:inline-block;width:7px;height:7px;border-radius:2px;background:var(--orange);margin-right:4px;vertical-align:middle"></span>Urgent 30–90d</span>
+        <span><span style="display:inline-block;width:7px;height:7px;border-radius:2px;background:var(--yellow);margin-right:4px;vertical-align:middle"></span>Watch 90–180d</span>
+        <span><span style="display:inline-block;width:7px;height:7px;border-radius:2px;background:var(--green);margin-right:4px;vertical-align:middle"></span>OK &gt;180d</span>
+        <span><span style="display:inline-block;width:7px;height:7px;border-radius:2px;background:var(--muted);margin-right:4px;vertical-align:middle"></span>Date unknown — pull from Workday / Fragomen</span>
+      </div>
+      <div class="expiry-grid" id="expiry-grid"></div>
+    </div>
+
+    <!-- JIRA TAB -->
+    <div class="tp" id="tp-jira">
+      <div class="tw" style="max-height:480px">
+        <table>
+          <thead><tr><th>Ticket</th><th>Employee</th><th>Summary</th><th>Status</th><th>Priority</th><th>Sync</th></tr></thead>
+          <tbody id="jira-tbody"></tbody>
+        </table>
+      </div>
+      <div style="padding:8px 17px;border-top:1px solid var(--b1);font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px">
+        <span>Simulated data — connect Jira API (project=PEOPLE, labels=immigration) to pull live tickets</span>
+        <span style="color:var(--teal)">Matched: 38 · Orphaned: 7 · Gaps: 5</span>
+      </div>
+    </div>
+
+    <!-- H-1B PIPELINE TAB -->
+    <div class="tp" id="tp-pipeline">
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:14px 17px;overflow-x:auto">
+        <div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:7px;display:flex;align-items:center;gap:5px">LCA / Prep <span style="background:var(--s3);border:1px solid var(--b1);color:var(--ghost);padding:1px 5px;border-radius:20px;font-size:8px">3</span></div>
+          <div style="background:var(--s2);border:1px solid var(--b2);border-radius:6px;padding:8px 10px;margin-bottom:6px"><div style="font-size:11.5px;font-weight:500;color:var(--text)">Huang, Jie (Jay)</div><div style="font-size:10.5px;color:var(--muted)">H-1B Transfer · Fragomen</div><div style="font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--blue);margin-top:4px">LCA filing today</div></div>
+          <div style="background:var(--s2);border:1px solid var(--b2);border-radius:6px;padding:8px 10px;margin-bottom:6px"><div style="font-size:11.5px;font-weight:500;color:var(--text)">Umair, Mohammad</div><div style="font-size:10.5px;color:var(--muted)">H-1B Transfer · Fragomen</div><div style="font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--blue);margin-top:4px">Wage provided — LCA prep</div></div>
+          <div style="background:var(--s2);border:1px solid var(--b2);border-radius:6px;padding:8px 10px"><div style="font-size:11.5px;font-weight:500;color:var(--yellow)">FY27 CAP (Batch)</div><div style="font-size:10.5px;color:var(--muted)">Multiple candidates</div><div style="font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--yellow);margin-top:4px">Final leg — PW outstanding</div></div>
+        </div>
+        <div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:7px;display:flex;align-items:center;gap:5px">Petition Prep <span style="background:var(--s3);border:1px solid var(--b1);color:var(--ghost);padding:1px 5px;border-radius:20px;font-size:8px">4</span></div>
+          <div style="background:var(--s2);border:1px solid var(--b2);border-radius:6px;padding:8px 10px;margin-bottom:6px"><div style="font-size:11.5px;font-weight:500;color:var(--text)">Kulkarni, Atharva</div><div style="font-size:10.5px;color:var(--muted)">C#10266076 · Fragomen</div><div style="font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--blue);margin-top:4px">Docs uploaded, reviewing</div></div>
+          <div style="background:var(--s2);border:1px solid var(--b2);border-radius:6px;padding:8px 10px;margin-bottom:6px"><div style="font-size:11.5px;font-weight:500;color:var(--text)">Deshpande, Bhargav</div><div style="font-size:10.5px;color:var(--muted)">C#10312373 · Fragomen</div><div style="font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--blue);margin-top:4px">Meeting today</div></div>
+          <div style="background:var(--s2);border:1px solid var(--b2);border-radius:6px;padding:8px 10px;margin-bottom:6px"><div style="font-size:11.5px;font-weight:500;color:var(--text)">Phadke, Ameya</div><div style="font-size:10.5px;color:var(--muted)">H-1B Transfer · Fragomen</div><div style="font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--blue);margin-top:4px">Sub Feb 28</div></div>
+          <div style="background:var(--s2);border:1px solid var(--b2);border-radius:6px;padding:8px 10px"><div style="font-size:11.5px;font-weight:500;color:var(--text)">He, Xinyang</div><div style="font-size:10.5px;color:var(--muted)">H-1B · Fragomen</div><div style="font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--muted);margin-top:4px">Sub Feb 28</div></div>
+        </div>
+        <div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:7px;display:flex;align-items:center;gap:5px">Pending/Filed <span style="background:var(--s3);border:1px solid var(--b1);color:var(--ghost);padding:1px 5px;border-radius:20px;font-size:8px">4</span></div>
+          <div style="background:var(--s2);border:1px solid var(--b2);border-radius:6px;padding:8px 10px;margin-bottom:6px"><div style="font-size:11.5px;font-weight:500;color:var(--text)">Morales Velez, Alejandra</div><div style="font-size:10.5px;color:var(--muted)">TN · C#10266078</div><div style="font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--blue);margin-top:4px">Filing this week</div></div>
+          <div style="background:var(--s2);border:1px solid var(--b2);border-radius:6px;padding:8px 10px;margin-bottom:6px"><div style="font-size:11.5px;font-weight:500;color:var(--text)">Kapadia, Margie</div><div style="font-size:10.5px;color:var(--muted)">Stamping · Calgary</div><div style="font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--orange);margin-top:4px">Admin processing ~60d</div></div>
+          <div style="background:var(--s2);border:1px solid var(--b2);border-radius:6px;padding:8px 10px;margin-bottom:6px"><div style="font-size:11.5px;font-weight:500;color:var(--text)">Ravipudi, Swetha</div><div style="font-size:10.5px;color:var(--muted)">H-1B · C#10239933</div><div style="font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--orange);margin-top:4px">No update to employee</div></div>
+          <div style="background:var(--s2);border:1px solid var(--b2);border-radius:6px;padding:8px 10px"><div style="font-size:11.5px;font-weight:500;color:var(--text)">Kaneko, Toru</div><div style="font-size:10.5px;color:var(--muted)">L-1 · C#10082383</div><div style="font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--yellow);margin-top:4px">To USCIS this week</div></div>
+        </div>
+        <div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:7px;display:flex;align-items:center;gap:5px">RFE / NOID <span style="background:var(--s3);border:1px solid var(--b1);color:var(--ghost);padding:1px 5px;border-radius:20px;font-size:8px">2</span></div>
+          <div style="background:rgba(240,69,69,.06);border:1px solid rgba(240,69,69,.3);border-radius:6px;padding:8px 10px;margin-bottom:6px"><div style="font-size:11.5px;font-weight:500;color:var(--red)">Bidnichenko, Oleksii</div><div style="font-size:10.5px;color:var(--muted)">RFE · C#10114585</div><div style="font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--red);margin-top:4px">Docs needed ASAP</div></div>
+          <div style="background:rgba(240,69,69,.06);border:1px solid rgba(240,69,69,.3);border-radius:6px;padding:8px 10px;margin-bottom:6px"><div style="font-size:11.5px;font-weight:500;color:var(--red)">El-Assad, Alexandre</div><div style="font-size:10.5px;color:var(--muted)">NOID · Milstein</div><div style="font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--red);margin-top:4px">Resp due Mar 25</div></div>
+          <div style="background:rgba(245,197,32,.05);border:1px solid rgba(245,197,32,.2);border-radius:6px;padding:8px 10px"><div style="font-size:11.5px;font-weight:500;color:var(--yellow)">Saini, Pankaj (old)</div><div style="font-size:10.5px;color:var(--muted)">RFE · C#10080805</div><div style="font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--yellow);margin-top:4px">FYI only</div></div>
+        </div>
+        <div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:7px;display:flex;align-items:center;gap:5px">Approved <span style="background:var(--s3);border:1px solid var(--b1);color:var(--ghost);padding:1px 5px;border-radius:20px;font-size:8px">4</span></div>
+          <div style="background:rgba(31,212,160,.05);border:1px solid rgba(31,212,160,.2);border-radius:6px;padding:8px 10px;margin-bottom:6px"><div style="font-size:11.5px;font-weight:500;color:var(--green)">Mehta, Nirav</div><div style="font-size:10.5px;color:var(--muted)">H-1B PP · Mar 5</div><div style="font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--green);margin-top:4px">✓ Notice mailing</div></div>
+          <div style="background:rgba(31,212,160,.05);border:1px solid rgba(31,212,160,.2);border-radius:6px;padding:8px 10px;margin-bottom:6px"><div style="font-size:11.5px;font-weight:500;color:var(--green)">Kalva, Sahithi</div><div style="font-size:10.5px;color:var(--muted)">H-1B COE · Jan 31</div><div style="font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--green);margin-top:4px">✓ Approved</div></div>
+          <div style="background:rgba(31,212,160,.05);border:1px solid rgba(31,212,160,.2);border-radius:6px;padding:8px 10px;margin-bottom:6px"><div style="font-size:11.5px;font-weight:500;color:var(--green)">Sung, Taekyong</div><div style="font-size:10.5px;color:var(--muted)">O-1 · Feb 25</div><div style="font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--green);margin-top:4px">✓ Filed/approved</div></div>
+          <div style="background:rgba(31,212,160,.05);border:1px solid rgba(31,212,160,.2);border-radius:6px;padding:8px 10px"><div style="font-size:11.5px;font-weight:500;color:var(--green)">Yang, Jingyi</div><div style="font-size:10.5px;color:var(--muted)">Germany Blue Card</div><div style="font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--green);margin-top:4px">✓ Blue Card issued</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PERM TAB -->
+    <div class="tp" id="tp-perm">
+      <div class="tw">
+        <table>
+          <thead><tr><th>Employee</th><th>Case #</th><th>PERM Stage</th><th>Counsel</th><th>Submitted</th><th>Blocker / Note</th></tr></thead>
+          <tbody>
+            <tr><td><div class="en">Geng, Sibo</div></td><td><span class="dt">C:9870615</span></td><td><span class="sp s-stl">Manager JD Review</span></td><td><span class="ctag">Fragomen</span></td><td><span class="dt warn">Nov 2025</span></td><td><span class="fl fo">⚑ Follow-up #4 — Mgr Sergey A. not responding</span></td></tr>
+            <tr><td><div class="en">Mao, Linda (Jingwen)</div></td><td><span class="dt">C:10126899</span></td><td><span class="sp s-stl">Transcript Needed</span></td><td><span class="ctag">Fragomen</span></td><td><span class="dt warn">Nov 2025</span></td><td><span class="fl fo">⚑ Follow-up #6 — Employee not sending transcript</span></td></tr>
+            <tr><td><div class="en">Rodrigues, Nigel</div></td><td><span class="dt">C:10131531</span></td><td><span class="sp s-act">Final Ed &amp; Exp Summary</span></td><td><span class="ctag">Fragomen</span></td><td><span class="dt">Dec 2025</span></td><td><span class="fl fd">—</span></td></tr>
+            <tr><td><div class="en">Herau, Quentin</div></td><td><span class="dt">C:10195079</span></td><td><span class="sp s-act">Final Ed &amp; Exp Summary</span></td><td><span class="ctag">Fragomen</span></td><td><span class="dt">Dec 2025</span></td><td><span class="fl fd">—</span></td></tr>
+            <tr><td><div class="en">Shivalkar, Shreyas</div></td><td><span class="dt">PERM</span></td><td><span class="sp s-act">PW App Submitted</span></td><td><span class="ctag">Fragomen</span></td><td><span class="dt">Mar 6</span></td><td><span class="fl fd">—</span></td></tr>
+            <tr><td><div class="en">Huang, Hung-Cheng (Henry)</div></td><td><span class="dt">PERM</span></td><td><span class="sp s-act">PW App Submitted</span></td><td><span class="ctag">Fragomen</span></td><td><span class="dt">Mar 6</span></td><td><span class="fl fd">—</span></td></tr>
+            <tr><td><div class="en">Cho, Emily</div></td><td><span class="dt">C:10126919</span></td><td><span class="sp s-act">PW App Submitted</span></td><td><span class="ctag">Fragomen</span></td><td><span class="dt">Mar 6</span></td><td><span class="fl fd">—</span></td></tr>
+            <tr><td><div class="en">Dhamija, Srishti</div></td><td><span class="dt">PERM</span></td><td><span class="sp s-act">Final Ed &amp; Exp Summary</span></td><td><span class="ctag">Fragomen</span></td><td><span class="dt">Dec 2025</span></td><td><span class="fl fd">—</span></td></tr>
+            <tr><td><div class="en">Diallo, Abdoulaye</div></td><td><span class="dt">PERM</span></td><td><span class="sp s-act">PW App Submitted</span></td><td><span class="ctag">Fragomen</span></td><td><span class="dt">Mar 6</span></td><td><span class="fl fd">—</span></td></tr>
+            <tr><td><div class="en">Yan, Matt (Gengchen)</div></td><td><span class="dt">PERM</span></td><td><span class="sp s-act">PW App Submitted</span></td><td><span class="ctag">Fragomen</span></td><td><span class="dt">Mar 3</span></td><td><span class="fl fd">—</span></td></tr>
+            <tr><td><div class="en">Wang, Yuechen</div></td><td><span class="dt">C#10136889</span></td><td><span class="sp s-pen">Recruitment Start TBD</span></td><td><span class="ctag">Fragomen</span></td><td><span class="dt">Feb 24</span></td><td><span class="fl fd">—</span></td></tr>
+            <tr><td><div class="en">Chhatwal, Ameet</div></td><td><span class="dt">C:10301410</span></td><td><span class="sp s-act">Ed &amp; Exp Review</span></td><td><span class="ctag">Fragomen</span></td><td><span class="dt">Mar 9</span></td><td><span class="fl fd">—</span></td></tr>
+            <tr><td><div class="en">Saini, Pankaj</div></td><td><span class="dt">C:10301327</span></td><td><span class="sp s-act">Ed &amp; Exp Review</span></td><td><span class="ctag">Fragomen</span></td><td><span class="dt">Mar 9</span></td><td><span class="fl fd">—</span></td></tr>
+            <tr><td><div class="en">Sajwan, Ashish</div></td><td><span class="dt">Milstein</span></td><td><span class="sp s-act">PW Determination ✓</span></td><td><span class="ctag">Milstein</span></td><td><span class="dt">Mar 9</span></td><td><span class="fl fd">—</span></td></tr>
+            <tr><td><div class="en">Mohan, Manu</div></td><td><span class="dt">C:10305673</span></td><td><span class="sp s-act">PERM confirmed (not NIW)</span></td><td><span class="ctag">Fragomen</span></td><td><span class="dt">Mar 9</span></td><td><span class="fl fd">—</span></td></tr>
+            <tr><td><div class="en">Meng, Depu</div></td><td><span class="dt">C#10235962</span></td><td><span class="sp s-stl">GC Assessment — Stalled</span></td><td><span class="ctag">Fragomen</span></td><td><span class="dt warn">Feb 27</span></td><td><span class="fl fo">⚑ No update to employee — 10d</span></td></tr>
+            <tr><td><div class="en">Shukla, Adhip</div></td><td><span class="dt">C#10237144</span></td><td><span class="sp s-act">GC Assessment</span></td><td><span class="ctag">Fragomen</span></td><td><span class="dt">Feb 13</span></td><td><span class="fl fd">—</span></td></tr>
+            <tr><td><div class="en">Kim, Gyeongmin</div></td><td><span class="dt">I-140</span></td><td><span class="sp s-don">I-140 Approved</span></td><td><span class="ctag">Val (external)</span></td><td><span class="dt ok">Mar 5</span></td><td><span class="fl fg">✓ Approved</span></td></tr>
+            <tr><td><div class="en">Huang, Xinyao</div></td><td><span class="dt">I-140</span></td><td><span class="sp s-act">I-140 In Progress</span></td><td><span class="ctag">Milstein</span></td><td><span class="dt">Feb 24</span></td><td><span class="fl fd">—</span></td></tr>
+            <tr><td><div class="en">Peddagolla, Balakrishna</div></td><td><span class="dt">I-140</span></td><td><span class="sp s-act">In Progress</span></td><td><span class="ctag">Milstein</span></td><td><span class="dt">Feb 23</span></td><td><span class="fl fd">—</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- INTERNATIONAL TAB -->
+    <div class="tp" id="tp-intl">
+      <div id="intl-country-view" style="padding:14px 17px;display:flex;flex-direction:column;gap:16px"></div>
+    </div>
+  </div>
+
+  <!-- RIGHT COLUMN -->
+  <div class="rcol">
+    <div class="card">
+      <div class="ch"><div class="ct">By Case Type <span class="badge">106 tracked</span></div></div>
+      <div class="mlist">
+        <div class="mrow"><div class="mdot" style="background:var(--blue)"></div><div class="mlbl">H-1B (Transfer + Cap + Extension)</div><div class="mbw"><div class="mb" style="width:70%;background:var(--blue)"></div></div><div class="mnum">18</div></div>
+        <div class="mrow"><div class="mdot" style="background:var(--indigo)"></div><div class="mlbl">F Visa / OPT / H-1B1</div><div class="mbw"><div class="mb" style="width:55%;background:var(--indigo)"></div></div><div class="mnum">14</div></div>
+        <div class="mrow"><div class="mdot" style="background:var(--teal)"></div><div class="mlbl">PERM / Green Card / I-140</div><div class="mbw"><div class="mb" style="width:50%;background:var(--teal)"></div></div><div class="mnum">13</div></div>
+        <div class="mrow"><div class="mdot" style="background:var(--sand)"></div><div class="mlbl">Saudi Arabia Business Visitor</div><div class="mbw"><div class="mb" style="width:35%;background:var(--sand)"></div></div><div class="mnum">9</div></div>
+        <div class="mrow"><div class="mdot" style="background:var(--pink)"></div><div class="mlbl">Japan (COE + Work + BV)</div><div class="mbw"><div class="mb" style="width:28%;background:var(--pink)"></div></div><div class="mnum">7</div></div>
+        <div class="mrow"><div class="mdot" style="background:var(--yellow)"></div><div class="mlbl">TN / E-3</div><div class="mbw"><div class="mb" style="width:22%;background:var(--yellow)"></div></div><div class="mnum">6</div></div>
+        <div class="mrow"><div class="mdot" style="background:var(--yellow)"></div><div class="mlbl">O-1 / Candidate Assessment</div><div class="mbw"><div class="mb" style="width:20%;background:var(--yellow)"></div></div><div class="mnum">5</div></div>
+        <div class="mrow"><div class="mdot" style="background:var(--orange)"></div><div class="mlbl">Germany (D-Visa / Blue Card)</div><div class="mbw"><div class="mb" style="width:15%;background:var(--orange)"></div></div><div class="mnum">4</div></div>
+        <div class="mrow"><div class="mdot" style="background:var(--blue)"></div><div class="mlbl">L-1 / J Visa / B-1</div><div class="mbw"><div class="mb" style="width:14%;background:var(--blue)"></div></div><div class="mnum">4</div></div>
+        <div class="mrow"><div class="mdot" style="background:var(--red)"></div><div class="mlbl">UK / France / Sweden / Korea</div><div class="mbw"><div class="mb" style="width:12%;background:var(--red)"></div></div><div class="mnum">4</div></div>
+        <div class="mrow"><div class="mdot" style="background:var(--muted)"></div><div class="mlbl">Other / Not Started</div><div class="mbw"><div class="mb" style="width:20%;background:var(--muted)"></div></div><div class="mnum">~22</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ch"><div class="ct">Activity Feed</div><div class="cm">Gmail · Today</div></div>
+      <div class="alist2">
+        <div class="arow"><div class="adot" style="background:var(--red)"></div><div class="ab"><div class="at"><strong>Bidnichenko, Oleksii</strong> — RFE: maintenance of status docs needed urgently</div><div class="am">Today · Fragomen (Ashley Lajoie)</div></div></div>
+        <div class="arow"><div class="adot" style="background:var(--red)"></div><div class="ab"><div class="at"><strong>Park, Hyung Jin</strong> — O-1 URGENT: docs ready for signature in Connect</div><div class="am">Today · Fragomen (Mia Jenkins)</div></div></div>
+        <div class="arow"><div class="adot" style="background:var(--green)"></div><div class="ab"><div class="at"><strong>Yang, Jingyi</strong> — Germany Blue Card approved and issued</div><div class="am">Today · Fragomen DE (Georgina Cornforth)</div></div></div>
+        <div class="arow"><div class="adot" style="background:var(--yellow)"></div><div class="ab"><div class="at"><strong>Harris, Muhammad</strong> — TN COE docs signed, filing today; I-94 resolved</div><div class="am">Today · Fragomen (Mia Jenkins)</div></div></div>
+        <div class="arow"><div class="adot" style="background:var(--pink)"></div><div class="ab"><div class="at"><strong>Lin, Michael</strong> — New Japan work visa initiated; AOS blocks travel</div><div class="am">Today · Fragomen JP (Jonathan Ying)</div></div></div>
+        <div class="arow"><div class="adot" style="background:var(--orange)"></div><div class="ab"><div class="at"><strong>Kapadia, Margie</strong> — H-1B stamping admin processing; Calgary yellow slip</div><div class="am">Today · Milstein (Natalie Bello)</div></div></div>
+        <div class="arow"><div class="adot" style="background:var(--teal)"></div><div class="ab"><div class="at"><strong>Sajwan, Ashish</strong> — PERM PW determination approved</div><div class="am">Today · Milstein (Teri Meyer)</div></div></div>
+        <div class="arow"><div class="adot" style="background:var(--red)"></div><div class="ab"><div class="at"><strong>El-Assad, Alexandre</strong> — NOID response due Mar 25; Milstein responding EOW</div><div class="am">Today · Milstein (Natalie Bello)</div></div></div>
+        <div class="arow"><div class="adot" style="background:var(--indigo)"></div><div class="ab"><div class="at"><strong>Kaneko, Toru</strong> — L-1 petition to USCIS this week; Apr 1 relocation TBD</div><div class="am">Today · Fragomen (Ashley Lajoie)</div></div></div>
+        <div class="arow"><div class="adot" style="background:var(--teal)"></div><div class="ab"><div class="at"><strong>Chhatwal, Ameet + Saini, Pankaj</strong> — PERM Ed &amp; Exp summaries sent</div><div class="am">Today · Fragomen (Andrea Delgadillo)</div></div></div>
+        <div class="arow"><div class="adot" style="background:var(--green)"></div><div class="ab"><div class="at"><strong>Mehta, Nirav</strong> — H-1B PP approved Mar 5, I-797 notice mailing</div><div class="am">Today · Fragomen</div></div></div>
+        <div class="arow"><div class="adot" style="background:var(--red)"></div><div class="ab"><div class="at"><strong>Lu, Mabel</strong> — Saudi Arabia BV rejected; SA rejections broadly increasing</div><div class="am">Mar 8 · Fragomen SA (Jaya Joseph)</div></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ch"><div class="ct">By Counsel</div></div>
+      <div class="mlist">
+        <div class="mrow"><div class="mdot" style="background:var(--blue)"></div><div class="mlbl">Fragomen (US + Global teams)</div><div class="mbw"><div class="mb" style="width:88%;background:var(--blue)"></div></div><div class="mnum">~88</div></div>
+        <div class="mrow"><div class="mdot" style="background:var(--orange)"></div><div class="mlbl">Milstein (phasing out)</div><div class="mbw"><div class="mb" style="width:15%;background:var(--orange)"></div></div><div class="mnum">~12</div></div>
+        <div class="mrow"><div class="mdot" style="background:var(--pink)"></div><div class="mlbl">TGA / Local JP counsel</div><div class="mbw"><div class="mb" style="width:5%;background:var(--pink)"></div></div><div class="mnum">2</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STALLED + PROCESSING TIMES -->
+<div class="layout2">
+  <div class="card">
+    <div class="ch"><div class="ct">Stalled / Needs Follow-Up <span class="badge">10 cases</span></div></div>
+    <div class="stbl">
+      <div class="srow"><div><div class="sname">Meng, Depu</div><div class="ssub">GC Assessment · C#10235962</div></div><div class="sissue"><span class="fl fo">No next steps communicated to employee</span></div><div class="sdate warn">Feb 27 · 10d</div><div class="saction fr">Follow up with Fragomen</div></div>
+      <div class="srow"><div><div class="sname">Geng, Sibo</div><div class="ssub">PERM JD · C:9870615</div></div><div class="sissue"><span class="fl fo">Manager Sergey A. not responding — 4th follow-up</span></div><div class="sdate warn">Nov 2025</div><div class="saction fo">Escalate to manager's manager</div></div>
+      <div class="srow"><div><div class="sname">Mao, Linda</div><div class="ssub">PERM transcript · C:10126899</div></div><div class="sissue"><span class="fl fo">Employee not sending transcript — 6th follow-up</span></div><div class="sdate warn">Nov 2025</div><div class="saction fo">Direct employee outreach</div></div>
+      <div class="srow"><div><div class="sname">Ravipudi, Swetha</div><div class="ssub">H-1B · C#10239933</div></div><div class="sissue"><span class="fl fo">Employee has not heard back from Fragomen on status</span></div><div class="sdate warn">Today</div><div class="saction fo">Ask Fragomen for update</div></div>
+      <div class="srow"><div><div class="sname">Kapadia, Margie</div><div class="ssub">H-1B Stamping · Calgary</div></div><div class="sissue"><span class="fl fy">Admin processing ~60d — yellow slip issued</span></div><div class="sdate warn">Jan 23</div><div class="saction fy">Consulate outreach OK at 60d mark</div></div>
+      <div class="srow"><div><div class="sname">Zhu, Jason</div><div class="ssub">Japan COE · FC#10032170</div></div><div class="sissue"><span class="fl fr">URGENT — no expedite available, start date at risk</span></div><div class="sdate hot">Mar 6</div><div class="saction fr">Escalate — explore alternatives</div></div>
+      <div class="srow"><div><div class="sname">Vandermolen, Venkata</div><div class="ssub">Germany Schengen</div></div><div class="sissue"><span class="fl fo">Imported but no first email to employee</span></div><div class="sdate warn">Feb 13</div><div class="saction fo">Confirm Fragomen contacted employee</div></div>
+      <div class="srow"><div><div class="sname">Lu, Mabel</div><div class="ssub">Saudi Arabia BV · FC#10273836</div></div><div class="sissue"><span class="fl fr">Application rejected — SA rejection rate rising</span></div><div class="sdate hot">Mar 8</div><div class="saction fr">Discuss alternatives with Fragomen</div></div>
+      <div class="srow"><div><div class="sname">Kim, Sean</div><div class="ssub">H-1B Transfer · Milstein</div></div><div class="sissue"><span class="fl fo">Assigned Milstein but not confirmed initiated</span></div><div class="sdate warn">Nov 18</div><div class="saction fo">Confirm Milstein has initiated</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><div class="ct">Typical Processing Times (Reference)</div></div>
+    <div class="prow"><div class="plbl">H-1B Transfer (standard)</div><div class="pbw"><div class="pb" style="width:35%;background:var(--blue)"></div></div><div class="pval">3–6 months</div></div>
+    <div class="prow"><div class="plbl">H-1B Transfer (premium)</div><div class="pbw"><div class="pb" style="width:12%;background:var(--blue)"></div></div><div class="pval">~15 business days</div></div>
+    <div class="prow"><div class="plbl">H-1B Cap (post-lottery)</div><div class="pbw"><div class="pb" style="width:100%;background:var(--blue)"></div></div><div class="pval">6–12 months</div></div>
+    <div class="prow"><div class="plbl">TN (border)</div><div class="pbw"><div class="pb" style="width:3%;background:var(--green)"></div></div><div class="pval">Same day</div></div>
+    <div class="prow"><div class="plbl">O-1</div><div class="pbw"><div class="pb" style="width:28%;background:var(--yellow)"></div></div><div class="pval">3–5 months</div></div>
+    <div class="prow"><div class="plbl">L-1</div><div class="pbw"><div class="pb" style="width:30%;background:var(--indigo)"></div></div><div class="pval">3–5 months</div></div>
+    <div class="prow"><div class="plbl">PERM (Green Card)</div><div class="pbw"><div class="pb" style="width:100%;background:var(--teal)"></div></div><div class="pval">12–18 months</div></div>
+    <div class="prow"><div class="plbl">I-140 (standalone)</div><div class="pbw"><div class="pb" style="width:30%;background:var(--teal)"></div></div><div class="pval">~6–8 months (PP: 15d)</div></div>
+    <div class="prow"><div class="plbl">Japan COE Work Visa</div><div class="pbw"><div class="pb" style="width:25%;background:var(--pink)"></div></div><div class="pval">1–3 months (no expedite)</div></div>
+    <div class="prow"><div class="plbl">Germany D-Visa / Blue Card</div><div class="pbw"><div class="pb" style="width:20%;background:var(--orange)"></div></div><div class="pval">4–8 weeks</div></div>
+    <div class="prow"><div class="plbl">Saudi Arabia Business Visa</div><div class="pbw"><div class="pb" style="width:18%;background:var(--sand)"></div></div><div class="pval">3–6 wks (+Ramadan delays)</div></div>
+    <div class="prow"><div class="plbl">UK Skilled Worker / Family</div><div class="pbw"><div class="pb" style="width:22%;background:var(--red)"></div></div><div class="pval">3–8 weeks</div></div>
+    <div class="prow"><div class="plbl">Fragomen Import SLA (avg)</div><div class="pbw"><div class="pb" style="width:6%;background:var(--green)"></div></div><div class="pval">~1 day</div></div>
+  </div>
+</div>
+
+<footer>
+  <span>Applied Intuition · Global Mobility & Immigration · Confidential — Internal Use Only</span>
+  <span>Sources: Tracker CSV (106 cases) · Gmail immigration@applied.co · aileen@applied.co · Jira PEOPLE- (Nov 2025–Mar 2026) · Fragomen Connect · Milstein · Last sync: 10 Mar 2026</span>
+</footer>
+
+</div>
+<script>
+const TODAY = new Date('2026-03-10');
+
+function parseDate(s) {
+  if (!s || s===''||s==='n/a'||s==='—') return null;
+  const d = new Date(s);
+  return isNaN(d.getTime()) ? null : d;
+}
+function daysBetween(a,b) {
+  if(!a||!b) return null;
+  return Math.round((b-a)/(1000*60*60*24));
+}
+
+const CASES = [
+  {name:"Balakrishna Peddagolla",visa:"Work Permit",country:"Japan",sub:"11/13/2025",imp:"",email:"",start:"12/16/2024",counsel:"Fragomen",notes:"Assessment completed 11/19",urgent:false,imported:false,flag:"",expiry:""},
+  {name:"Barath Satheeshkumar",visa:"F Visa",country:"USA",sub:"11/13/2025",imp:"",email:"",start:"6/15/2026",counsel:"Fragomen",notes:"Email notification",urgent:false,imported:false,flag:"",expiry:""},
+  {name:"Haoze Dong",visa:"F Visa",country:"USA",sub:"11/13/2025",imp:"",email:"",start:"6/29/2026",counsel:"Fragomen",notes:"Jira ticket",urgent:false,imported:false,flag:"",expiry:""},
+  {name:"Nanaki Singh",visa:"F Visa",country:"USA",sub:"11/13/2025",imp:"",email:"",start:"6/29/2026",counsel:"Fragomen",notes:"Visa tracking only",urgent:false,imported:false,flag:"",expiry:""},
+  {name:"Saad Mazhar",visa:"TN Visa",country:"USA",sub:"11/13/2025",imp:"",email:"",start:"7/13/2026",counsel:"Fragomen",notes:"Start July 2026",urgent:false,imported:false,flag:"",expiry:""},
+  {name:"Wei Lin Liao",visa:"H-1B Transfer",country:"USA",sub:"11/13/2025",imp:"",email:"",start:"1/5/2026",counsel:"Fragomen",notes:"Signed offer 11/12",urgent:false,imported:false,flag:"",expiry:""},
+  {name:"Pankaj Saini",visa:"H-1B Transfer",country:"USA",sub:"11/14/2025",imp:"",email:"",start:"12/15/2025",counsel:"Fragomen",notes:"RFE received (FYI only)",urgent:true,imported:false,flag:"RFE (FYI)",expiry:""},
+  {name:"Jin Xunze",visa:"H-1B1",country:"USA",sub:"11/18/2025",imp:"",email:"",start:"8/31/2026",counsel:"Fragomen",notes:"Singaporean citizen",urgent:false,imported:false,flag:"",expiry:""},
+  {name:"Rawisara Lohanimit",visa:"F-OPT",country:"USA",sub:"11/18/2025",imp:"",email:"",start:"7/13/2026",counsel:"Fragomen",notes:"",urgent:false,imported:false,flag:"",expiry:"7/13/2026"},
+  {name:"Sean Kim",visa:"H-1B Transfer",country:"USA",sub:"11/18/2025",imp:"",email:"",start:"1/5/2026",counsel:"Milstein",notes:"Assigned Milstein — not started",urgent:true,imported:false,flag:"Not Started",expiry:""},
+  {name:"Anderson Vankalaya",visa:"Germany Assignment",country:"Germany",sub:"11/19/2025",imp:"",email:"",start:"3/1/2026",counsel:"Fragomen",notes:"thru 7/31/26; US payroll",urgent:false,imported:false,flag:"",expiry:"7/31/2026"},
+  {name:"Avantika Gupta",visa:"F Visa",country:"USA",sub:"11/19/2025",imp:"",email:"",start:"1/26/2026",counsel:"Fragomen",notes:"",urgent:false,imported:false,flag:"",expiry:""},
+  {name:"Skye Jiyun Lee",visa:"H-1B Transfer",country:"USA",sub:"11/20/2025",imp:"",email:"",start:"05/2026",counsel:"Milstein",notes:"",urgent:false,imported:false,flag:"",expiry:""},
+  {name:"Deepika Giridhar",visa:"O Visa Assessment",country:"USA",sub:"11/21/2025",imp:"",email:"",start:"n/a",counsel:"Fragomen",notes:"F-OPT expires Jun 2026 — last lottery chance",urgent:true,imported:false,flag:"Last lottery chance",expiry:"6/30/2026"},
+  {name:"Jason Zhu",visa:"Japan COE",country:"Japan",sub:"11/24/2025",imp:"",email:"",start:"",counsel:"Fragomen",notes:"URGENT — no expedite",urgent:true,imported:false,flag:"URGENT — no expedite",expiry:""},
+  {name:"Attar Aziz",visa:"TN Visa",country:"USA",sub:"11/25/2025",imp:"",email:"",start:"6/29/2026",counsel:"Fragomen",notes:"",urgent:false,imported:false,flag:"",expiry:""},
+  {name:"Haiyu Luo",visa:"H-1B",country:"USA",sub:"11/25/2025",imp:"",email:"",start:"1/5/2026",counsel:"Milstein",notes:"",urgent:false,imported:false,flag:"",expiry:""},
+  {name:"Manoj Velmurugan",visa:"F Visa",country:"USA",sub:"11/25/2025",imp:"",email:"",start:"1/2/2026",counsel:"Fragomen",notes:"EAD received",urgent:false,imported:false,flag:"",expiry:""},
+  {name:"Shreevatsa R",visa:"H-1B",country:"USA",sub:"11/25/2025",imp:"",email:"",start:"1/5/2026",counsel:"Milstein",notes:"Special re-hire case",urgent:true,imported:false,flag:"Special case",expiry:""},
+  {name:"Jürgen Mathes",visa:"Candidate Assessment",country:"USA",sub:"12/1/2025",imp:"",email:"",start:"n/a",counsel:"Fragomen",notes:"",urgent:false,imported:false,flag:"",expiry:""},
+  {name:"Akshay Desai",visa:"H-1B Transfer",country:"USA",sub:"12/1/2025",imp:"",email:"",start:"1/19/2026",counsel:"Fragomen",notes:"",urgent:false,imported:false,flag:"",expiry:"1/19/2029"},
+  {name:"Seungho Noh",visa:"J Visa",country:"USA",sub:"12/1/2025",imp:"",email:"",start:"2/1/2026",counsel:"Milstein",notes:"Pending relo approvals",urgent:false,imported:false,flag:"",expiry:""},
+  {name:"Justin Tan",visa:"Japan Assessment",country:"Japan",sub:"12/3/2025",imp:"",email:"",start:"",counsel:"Fragomen",notes:"Japan site lead",urgent:false,imported:false,flag:"",expiry:""},
+  {name:"Srishti Dhamija",visa:"Green Card (PERM)",country:"USA",sub:"12/3/2025",imp:"",email:"",start:"11/4/2024",counsel:"Fragomen",notes:"",urgent:false,imported:false,flag:"",expiry:""},
+  {name:"Jacqueline Tsai",visa:"F Visa",country:"USA",sub:"12/4/2025",imp:"",email:"",start:"2/23/2026",counsel:"Fragomen",notes:"Add to H-1B lottery March",urgent:false,imported:false,flag:"",expiry:""},
+  {name:"Emily Cho",visa:"Green Card (PERM)",country:"USA",sub:"12/8/2025",imp:"",email:"",start:"",counsel:"Fragomen",notes:"",urgent:false,imported:false,flag:"",expiry:""},
+  {name:"Jue Zou",visa:"Green Card (PERM)",country:"USA",sub:"12/8/2025",imp:"",email:"",start:"4/14/2025",counsel:"Fragomen",notes:"",urgent:false,imported:false,flag:"",expiry:""},
+  {name:"Michael Lin",visa:"O Visa Assessment",country:"USA",sub:"12/8/2025",imp:"",email:"",start:"8/5/2025",counsel:"Fragomen",notes:"I-485 filed — O-1 paused",urgent:true,imported:false,flag:"AOS filed — O-1 paused",expiry:""},
+  {name:"Sai Kiran Madupu",visa:"F Visa",country:"USA",sub:"12/9/2025",imp:"",email:"",start:"1/5/2026",counsel:"Fragomen",notes:"",urgent:false,imported:false,flag:"",expiry:""},
+  {name:"Rei Meguro",visa:"F Visa",country:"USA",sub:"12/9/2025",imp:"",email:"",start:"8/3/2026",counsel:"Fragomen",notes:"",urgent:false,imported:false,flag:"",expiry:""},
+  {name:"Subin Babu",visa:"H-1B Transfer",country:"USA",sub:"12/9/2025",imp:"",email:"",start:"1/12/2026",counsel:"Fragomen",notes:"",urgent:false,imported:false,flag:"",expiry:""},
+  {name:"Sahithi Kalva",visa:"H-1B Transfer",country:"USA",sub:"12/12/2025",imp:"12/12/2025",email:"",start:"1/19/2026",counsel:"Fragomen",notes:"APPROVED Jan 31",urgent:false,imported:true,flag:"",expiry:"1/31/2029"},
+  {name:"Anthony Zang",visa:"F-OPT",country:"USA",sub:"12/12/2025",imp:"12/12/2025",email:"",start:"8/31/2026",counsel:"Fragomen",notes:"Visa tracking only",urgent:false,imported:true,flag:"",expiry:""},
+  {name:"Mrinal Jain",visa:"F-OPT",country:"USA",sub:"12/15/2025",imp:"12/15/2025",email:"",start:"7/6/2026",counsel:"Fragomen",notes:"",urgent:false,imported:true,flag:"",expiry:""},
+  {name:"Youlin Qu",visa:"F-OPT",country:"USA",sub:"12/15/2025",imp:"12/15/2025",email:"",start:"6/15/2026",counsel:"Fragomen",notes:"",urgent:false,imported:true,flag:"",expiry:""},
+  {name:"Ikshwak Jinesh",visa:"F Visa",country:"USA",sub:"12/15/2025",imp:"12/15/2025",email:"",start:"12/29/2025",counsel:"Fragomen",notes:"",urgent:false,imported:true,flag:"",expiry:""},
+  {name:"Yash Taneja",visa:"Posted Worker (France)",country:"France",sub:"12/19/2025",imp:"12/22/2025",email:"",start:"",counsel:"Fragomen",notes:"3-month assignment FR",urgent:false,imported:true,flag:"",expiry:"3/22/2026"},
+  {name:"Karen Chen",visa:"H-1B Transfer",country:"USA",sub:"12/23/2025",imp:"12/23/2025",email:"",start:"",counsel:"Fragomen",notes:"",urgent:false,imported:true,flag:"",expiry:""},
+  {name:"Oleksii Bidnichenko",visa:"H-1B Transfer",country:"USA",sub:"12/26/2025",imp:"12/29/2025",email:"",start:"2/16/2026",counsel:"Fragomen",notes:"RFE — maintenance of status",urgent:true,imported:true,flag:"RFE — docs needed ASAP",expiry:""},
+  {name:"Morgan David",visa:"E-3",country:"USA",sub:"1/5/2026",imp:"1/5/2026",email:"",start:"",counsel:"Fragomen",notes:"Waiting on JD from recruiter",urgent:false,imported:true,flag:"",expiry:""},
+  {name:"Balakrishna Peddagolla",visa:"Germany Work Permit",country:"Germany",sub:"1/5/2026",imp:"1/6/2026",email:"",start:"12/16/2024",counsel:"Fragomen",notes:"Germany rotation",urgent:false,imported:true,flag:"",expiry:""},
+  {name:"Wei Wang",visa:"H-1B",country:"USA",sub:"1/7/2026",imp:"1/8/2026",email:"",start:"",counsel:"Fragomen",notes:"",urgent:false,imported:true,flag:"",expiry:""},
+  {name:"Taekyong Sung",visa:"O-1 Renewal",country:"USA",sub:"1/7/2026",imp:"1/7/2026",email:"",start:"",counsel:"Fragomen",notes:"APPROVED Feb 25",urgent:false,imported:true,flag:"",expiry:"2/25/2029"},
+  {name:"Harsh Patel",visa:"TN Visa",country:"USA",sub:"1/8/2026",imp:"1/8/2026",email:"",start:"8/3/2026",counsel:"Fragomen",notes:"New hire Aug 2026",urgent:false,imported:true,flag:"",expiry:""},
+  {name:"Kishan Gollapudi",visa:"H-1B Extension",country:"USA",sub:"1/8/2026",imp:"",email:"",start:"",counsel:"Milstein",notes:"Visa expires Jul 2026",urgent:true,imported:false,flag:"Expiring Jul 2026",expiry:"7/1/2026"},
+  {name:"Nirav Mehta",visa:"H-1B Transfer",country:"USA",sub:"1/13/2026",imp:"1/14/2026",email:"",start:"2/9/2026",counsel:"Fragomen",notes:"APPROVED Mar 5 via PP",urgent:false,imported:true,flag:"",expiry:"3/5/2029"},
+  {name:"Jenny Zhang",visa:"Japan COE",country:"Japan",sub:"1/15/2026",imp:"1/16/2026",email:"",start:"",counsel:"Fragomen",notes:"3-month assignment from Mar",urgent:false,imported:true,flag:"",expiry:""},
+  {name:"Sumanth Kandala",visa:"Korea BV",country:"Korea",sub:"1/20/2026",imp:"1/20/2026",email:"1/22/2026",start:"",counsel:"Fragomen",notes:"",urgent:false,imported:true,flag:"",expiry:"4/22/2026"},
+  {name:"Kazim Hussain",visa:"Germany Blue Card",country:"Germany",sub:"1/20/2026",imp:"1/20/2026",email:"",start:"",counsel:"Fragomen",notes:"",urgent:false,imported:true,flag:"",expiry:""},
+  {name:"Bhargav Deshpande",visa:"O-1",country:"USA",sub:"1/21/2026",imp:"1/22/2026",email:"",start:"",counsel:"Fragomen",notes:"Meeting scheduled today",urgent:true,imported:true,flag:"Meeting today",expiry:""},
+  {name:"Justin Tan",visa:"Japan Assessment",country:"Japan",sub:"1/22/2026",imp:"",email:"",start:"",counsel:"Fragomen",notes:"Not started",urgent:false,imported:false,flag:"Not started",expiry:""},
+  {name:"Pankti Hitesh Parekh",visa:"H-1B",country:"USA",sub:"1/27/2026",imp:"1/28/2026",email:"",start:"",counsel:"Fragomen",notes:"Change of status",urgent:false,imported:true,flag:"",expiry:""},
+  {name:"Haris Imamovic",visa:"F Visa",country:"USA",sub:"1/27/2026",imp:"",email:"",start:"",counsel:"Fragomen",notes:"",urgent:false,imported:false,flag:"",expiry:""},
+  {name:"Matthew Chow",visa:"TN Visa",country:"USA",sub:"1/27/2026",imp:"1/28/2026",email:"",start:"",counsel:"Fragomen",notes:"",urgent:false,imported:true,flag:"",expiry:"1/27/2027"},
+  {name:"Hyung Jin Park",visa:"O-1",country:"USA",sub:"1/27/2026",imp:"1/28/2026",email:"",start:"",counsel:"Fragomen",notes:"URGENT — docs for signature",urgent:true,imported:true,flag:"Sign in Connect NOW",expiry:""},
+  {name:"Hard Shah",visa:"TN Visa",country:"USA",sub:"1/27/2026",imp:"1/28/2026",email:"",start:"",counsel:"Fragomen",notes:"",urgent:false,imported:true,flag:"",expiry:"1/27/2027"},
+  {name:"MJ Ji (Mabel)",visa:"Germany D-Visa",country:"Germany",sub:"1/28/2026",imp:"1/28/2026",email:"",start:"",counsel:"Fragomen",notes:"EU Blue Card",urgent:false,imported:true,flag:"",expiry:""},
+  {name:"Depu Meng",visa:"GC Assessment",country:"USA",sub:"1/31/2026",imp:"",email:"",start:"",counsel:"Fragomen",notes:"NIW assessment; stalled",urgent:true,imported:false,flag:"Stalled 10d",expiry:""},
+  {name:"Swetha Ravipudi",visa:"H-1B Transfer",country:"USA",sub:"2/2/2026",imp:"2/4/2026",email:"2/4/2026",start:"",counsel:"Fragomen",notes:"No status update",urgent:true,imported:true,flag:"Employee waiting",expiry:""},
+  {name:"Zuhair Al Araf",visa:"F Visa",country:"USA",sub:"2/3/2026",imp:"2/4/2026",email:"",start:"",counsel:"Fragomen",notes:"Also entering lottery",urgent:false,imported:true,flag:"",expiry:""},
+  {name:"Kush Bavishi",visa:"H-1B",country:"USA",sub:"2/5/2026",imp:"2/6/2026",email:"",start:"",counsel:"Fragomen",notes:"Enter into lottery",urgent:false,imported:true,flag:"",expiry:""},
+  {name:"Sudhir Dhankhar",visa:"Japan BV",country:"Japan",sub:"2/5/2026",imp:"2/8/2026",email:"2/9/2026",start:"",counsel:"Fragomen",notes:"Japan visitor business visa",urgent:false,imported:true,flag:"",expiry:"5/8/2026"},
+  {name:"Rahul Kumar",visa:"O Visa Assessment",country:"USA",sub:"2/9/2026",imp:"2/10/2026",email:"2/10/2026",start:"",counsel:"Fragomen",notes:"O visa assessment",urgent:false,imported:true,flag:"",expiry:""},
+  {name:"Darshan Bhanushali",visa:"O Visa Assessment",country:"USA",sub:"2/9/2026",imp:"2/10/2026",email:"2/10/2026",start:"",counsel:"Fragomen",notes:"O visa assessment",urgent:false,imported:true,flag:"",expiry:""},
+  {name:"Sonam Huang",visa:"Japan Work Visa",country:"Japan",sub:"2/9/2026",imp:"2/9/2026",email:"2/10/2026",start:"",counsel:"Fragomen",notes:"Temp work visa 6–12 months",urgent:false,imported:true,flag:"",expiry:"2/9/2027"},
+  {name:"Muhammad Harris",visa:"TN Visa",country:"USA",sub:"2/10/2026",imp:"2/11/2026",email:"2/11/2026",start:"",counsel:"Fragomen",notes:"Filing today",urgent:true,imported:true,flag:"Filing today",expiry:"2/10/2027"},
+  {name:"Atharva Kulkarni",visa:"H-1B Transfer",country:"USA",sub:"2/12/2026",imp:"2/13/2026",email:"2/13/2026",start:"",counsel:"Fragomen",notes:"Docs uploaded",urgent:false,imported:true,flag:"",expiry:""},
+  {name:"Venkata Kosuru",visa:"Germany Schengen",country:"Germany",sub:"2/12/2026",imp:"2/13/2026",email:"",start:"",counsel:"Fragomen",notes:"No email yet",urgent:true,imported:true,flag:"No first email",expiry:"5/12/2026"},
+  {name:"Alejandra Morales Velez",visa:"TN Visa",country:"USA",sub:"2/13/2026",imp:"2/13/2026",email:"2/13/2026",start:"",counsel:"Fragomen",notes:"Filing this week",urgent:false,imported:true,flag:"",expiry:"2/13/2027"},
+  {name:"Srivatsa Satyanarayana",visa:"Candidate Assessment",country:"USA",sub:"2/13/2026",imp:"2/13/2026",email:"",start:"",counsel:"Fragomen",notes:"",urgent:false,imported:true,flag:"",expiry:""},
+  {name:"Arsalan Mughal",visa:"Sweden BV Letter",country:"Sweden",sub:"2/17/2026",imp:"",email:"",start:"",counsel:"Fragomen",notes:"Business visitor letter",urgent:false,imported:false,flag:"",expiry:""},
+  {name:"Magdalena Najork",visa:"UK Family In-Line",country:"UK",sub:"2/17/2026",imp:"2/18/2026",email:"2/19/2026",start:"",counsel:"Fragomen",notes:"Spousal visa for Max Najork",urgent:false,imported:true,flag:"",expiry:""},
+  {name:"Ameya Phadke",visa:"PWD Assessment",country:"USA",sub:"2/18/2026",imp:"2/18/2026",email:"2/19/2026",start:"",counsel:"Fragomen",notes:"",urgent:false,imported:true,flag:"",expiry:""},
+  {name:"Srivatsa Grama",visa:"F Visa",country:"USA",sub:"2/19/2026",imp:"2/19/2026",email:"",start:"",counsel:"Fragomen",notes:"H-1B lottery",urgent:false,imported:true,flag:"",expiry:""},
+  {name:"Maggie Han",visa:"SOC / PWD",country:"USA",sub:"2/19/2026",imp:"2/24/2026",email:"",start:"",counsel:"Fragomen",notes:"",urgent:false,imported:true,flag:"",expiry:""},
+  {name:"Aditya Jagajampi",visa:"H-1B Transfer",country:"USA",sub:"2/19/2026",imp:"2/24/2026",email:"2/24/2026",start:"",counsel:"Fragomen",notes:"",urgent:false,imported:true,flag:"",expiry:""},
+  {name:"Brennan Fiddler",visa:"TN Role Amendment",country:"USA",sub:"2/23/2026",imp:"2/24/2026",email:"",start:"",counsel:"Fragomen",notes:"TN role amendment",urgent:false,imported:true,flag:"",expiry:""},
+  {name:"Hyemin Kim",visa:"O-1 / L-1",country:"USA",sub:"2/23/2026",imp:"2/24/2026",email:"2/24/2026",start:"",counsel:"Fragomen",notes:"",urgent:false,imported:true,flag:"",expiry:""},
+  {name:"Zhi Qu",visa:"H-1B Transfer",country:"USA",sub:"2/24/2026",imp:"",email:"",start:"",counsel:"Fragomen",notes:"PWD for H-1B transfer",urgent:false,imported:false,flag:"",expiry:""},
+  {name:"Michail Palaios",visa:"F Visa",country:"USA",sub:"2/26/2026",imp:"",email:"",start:"",counsel:"Fragomen",notes:"H-1B lottery case",urgent:false,imported:false,flag:"",expiry:""},
+  {name:"Jie Huang",visa:"H-1B Transfer",country:"USA",sub:"2/27/2026",imp:"",email:"",start:"",counsel:"Fragomen",notes:"LCA filing today",urgent:false,imported:false,flag:"",expiry:""},
+  {name:"Ameya Phadke",visa:"H-1B Transfer",country:"USA",sub:"2/28/2026",imp:"",email:"",start:"",counsel:"Fragomen",notes:"",urgent:false,imported:false,flag:"",expiry:""},
+  {name:"Xinyang He",visa:"H-1B",country:"USA",sub:"2/28/2026",imp:"",email:"",start:"",counsel:"Fragomen",notes:"",urgent:false,imported:false,flag:"",expiry:""},
+  {name:"Ajeet Wankhede",visa:"H-1B",country:"USA",sub:"2/28/2026",imp:"",email:"",start:"",counsel:"Fragomen",notes:"",urgent:false,imported:false,flag:"",expiry:""},
+  {name:"Mohammed Umair",visa:"H-1B Transfer",country:"USA",sub:"3/4/2026",imp:"",email:"",start:"",counsel:"Fragomen",notes:"Wage range provided",urgent:false,imported:false,flag:"",expiry:""},
+  {name:"Shivam Kranti Gupta",visa:"Japan BV",country:"Japan",sub:"3/4/2026",imp:"",email:"",start:"",counsel:"Fragomen",notes:"",urgent:false,imported:false,flag:"",expiry:"6/4/2026"},
+  {name:"Hey Koo",visa:"B-1 Visa",country:"USA",sub:"3/4/2026",imp:"",email:"",start:"",counsel:"Fragomen",notes:"",urgent:false,imported:false,flag:"",expiry:""},
+  {name:"Marc Poualian",visa:"E-3",country:"USA",sub:"3/5/2026",imp:"",email:"",start:"",counsel:"Fragomen",notes:"E-3 PWD",urgent:false,imported:false,flag:"",expiry:""},
+  {name:"Vivek Agarwal",visa:"H-1B",country:"USA",sub:"3/5/2026",imp:"",email:"",start:"",counsel:"Fragomen",notes:"",urgent:false,imported:false,flag:"",expiry:""},
+  {name:"Sahishnu Raju",visa:"PWD Assessment",country:"USA",sub:"3/5/2026",imp:"",email:"",start:"",counsel:"Fragomen",notes:"Awaiting SOC/PWD",urgent:true,imported:false,flag:"Awaiting SOC/PWD",expiry:""},
+  {name:"Ciara Ward",visa:"France Posted Worker",country:"France",sub:"3/5/2026",imp:"",email:"",start:"",counsel:"Fragomen",notes:"US Citizen — Stellantis",urgent:false,imported:false,flag:"",expiry:"6/5/2026"},
+  {name:"Sven Schenzer",visa:"L-1",country:"USA",sub:"3/6/2026",imp:"",email:"",start:"",counsel:"Fragomen",notes:"",urgent:false,imported:false,flag:"",expiry:""},
+  {name:"Francisco Elias",visa:"L-1",country:"USA",sub:"3/9/2026",imp:"",email:"",start:"",counsel:"Fragomen",notes:"L-1 intermittent",urgent:false,imported:false,flag:"",expiry:""},
+  {name:"Michael Lin",visa:"Japan Work Visa",country:"Japan",sub:"3/9/2026",imp:"",email:"",start:"",counsel:"Fragomen",notes:"AOS blocks travel",urgent:true,imported:false,flag:"AOS blocks travel",expiry:"3/9/2027"},
+  {name:"Marc Poualian",visa:"E-3",country:"USA",sub:"3/9/2026",imp:"",email:"",start:"",counsel:"Fragomen",notes:"E-3 submission",urgent:false,imported:false,flag:"",expiry:""},
+];
+
+const JIRA_DATA = [
+  {ticket:'PEOPLE-421',employee:'Bidnichenko',summary:'H-1B RFE — maintenance of status docs',status:'In Progress',priority:'Highest',sync:'matched'},
+  {ticket:'PEOPLE-419',employee:'El-Assad',summary:'H-1B NOID response — due Mar 25',status:'In Progress',priority:'Highest',sync:'matched'},
+  {ticket:'PEOPLE-418',employee:'Park',summary:'O-1 petition — docs ready for signature',status:'In Progress',priority:'High',sync:'matched'},
+  {ticket:'PEOPLE-417',employee:'Harris',summary:'TN visa filing — I-94 update needed',status:'In Progress',priority:'High',sync:'matched'},
+  {ticket:'PEOPLE-416',employee:'Zhu',summary:'Japan COE URGENT — start date at risk',status:'In Progress',priority:'Highest',sync:'matched'},
+  {ticket:'PEOPLE-415',employee:'Meng',summary:'GC Assessment — NIW evaluation',status:'Stalled',priority:'High',sync:'matched'},
+  {ticket:'PEOPLE-414',employee:'Geng',summary:'PERM JD — mgr approval blocked',status:'Blocked',priority:'High',sync:'matched'},
+  {ticket:'PEOPLE-413',employee:'Mao',summary:'PERM transcript collection',status:'Blocked',priority:'High',sync:'matched'},
+  {ticket:'PEOPLE-412',employee:'Lu',summary:'Saudi Arabia BV rejection — reapply',status:'In Progress',priority:'High',sync:'matched'},
+  {ticket:'PEOPLE-411',employee:'Kaneko',summary:'L-1 petition to USCIS — Apr 1 relocation',status:'In Progress',priority:'High',sync:'matched'},
+  {ticket:'PEOPLE-410',employee:'Kulkarni',summary:'H-1B transfer — docs in review',status:'In Progress',priority:'Medium',sync:'matched'},
+  {ticket:'PEOPLE-409',employee:'Deshpande',summary:'O-1 visa assessment meeting',status:'In Progress',priority:'Medium',sync:'matched'},
+  {ticket:'PEOPLE-408',employee:'Ravipudi',summary:'H-1B — employee communication follow-up',status:'Open',priority:'Medium',sync:'matched'},
+  {ticket:'PEOPLE-407',employee:'Huang',summary:'H-1B transfer LCA filing',status:'Open',priority:'Medium',sync:'matched'},
+  {ticket:'PEOPLE-406',employee:'Mehta',summary:'H-1B PP approved — I-797 notice',status:'Done',priority:'Medium',sync:'matched'},
+  {ticket:'PEOPLE-405',employee:'Yang',summary:'Germany Blue Card issued',status:'Done',priority:'Low',sync:'matched'},
+  {ticket:'PEOPLE-404',employee:'Kapadia',summary:'H-1B stamping admin processing Calgary',status:'In Progress',priority:'High',sync:'matched'},
+  {ticket:'PEOPLE-403',employee:'Morales Velez',summary:'TN visa filing this week',status:'In Progress',priority:'Medium',sync:'matched'},
+  {ticket:'PEOPLE-402',employee:'Kim',summary:'H-1B transfer Milstein — confirm initiated',status:'Open',priority:'High',sync:'matched'},
+  {ticket:'PEOPLE-401',employee:'Gollapudi',summary:'H-1B extension — expires Jul 2026',status:'Open',priority:'High',sync:'matched'},
+  {ticket:'PEOPLE-399',employee:'Phadke',summary:'H-1B transfer petition prep',status:'In Progress',priority:'Medium',sync:'matched'},
+  {ticket:'PEOPLE-398',employee:'Najork',summary:'UK family in-line — spousal visa translations',status:'In Progress',priority:'Low',sync:'matched'},
+  {ticket:'PEOPLE-395',employee:'Sajwan',summary:'PERM PW determination',status:'Done',priority:'Medium',sync:'matched'},
+  {ticket:'PEOPLE-394',employee:'Sung',summary:'O-1 renewal approved',status:'Done',priority:'Low',sync:'matched'},
+  {ticket:'PEOPLE-393',employee:'Chhatwal',summary:'PERM Ed & Exp review',status:'In Progress',priority:'Medium',sync:'matched'},
+  {ticket:'PEOPLE-392',employee:'Saini',summary:'PERM Ed & Exp review',status:'In Progress',priority:'Medium',sync:'matched'},
+  {ticket:'PEOPLE-391',employee:'Vandermolen',summary:'Germany Schengen — no first email',status:'Open',priority:'Medium',sync:'matched'},
+  {ticket:'PEOPLE-390',employee:'Ji',summary:'Germany D-Visa processing',status:'In Progress',priority:'Low',sync:'matched'},
+  {ticket:'PEOPLE-389',employee:'Ward',summary:'France posted worker notification',status:'Open',priority:'Low',sync:'matched'},
+  {ticket:'PEOPLE-388',employee:'Mughal',summary:'Sweden BV letter needed',status:'Open',priority:'Low',sync:'matched'},
+  {ticket:'PEOPLE-387',employee:'Dhankhar',summary:'Japan business visitor visa',status:'In Progress',priority:'Low',sync:'matched'},
+  {ticket:'PEOPLE-386',employee:'Kandala',summary:'Korea BV — first email sent',status:'In Progress',priority:'Low',sync:'matched'},
+  {ticket:'PEOPLE-385',employee:'Hussain',summary:'Germany Blue Card in progress',status:'In Progress',priority:'Low',sync:'matched'},
+  {ticket:'PEOPLE-384',employee:'Lin',summary:'Japan work visa + AOS travel restriction',status:'Open',priority:'High',sync:'matched'},
+  {ticket:'PEOPLE-383',employee:'Giridhar',summary:'O-1 assessment — last lottery chance',status:'Open',priority:'High',sync:'matched'},
+  {ticket:'PEOPLE-382',employee:'Bursch',summary:'UK pending — Fragomen',status:'In Progress',priority:'Low',sync:'matched'},
+  {ticket:'PEOPLE-380',employee:'Mohan',summary:'PERM vs NIW determination',status:'In Progress',priority:'Medium',sync:'matched'},
+  {ticket:'PEOPLE-379',employee:'Shukla',summary:'GC assessment in progress',status:'In Progress',priority:'Medium',sync:'matched'},
+  {ticket:'PEOPLE-378',employee:'',summary:'Visa tracking — unassigned new hire (Jun start)',status:'Open',priority:'Low',sync:'orphan'},
+  {ticket:'PEOPLE-376',employee:'',summary:'H-1B cap batch — PW follow-up outstanding',status:'Open',priority:'High',sync:'orphan'},
+  {ticket:'PEOPLE-374',employee:'',summary:'International rotation policy update',status:'Open',priority:'Low',sync:'orphan'},
+  {ticket:'PEOPLE-372',employee:'',summary:'Fragomen billing reconciliation Q1',status:'Open',priority:'Low',sync:'orphan'},
+  {ticket:'PEOPLE-370',employee:'',summary:'Milstein transition checklist — 4 remaining cases',status:'Open',priority:'High',sync:'orphan'},
+  {ticket:'PEOPLE-368',employee:'',summary:'I-9 audit compliance review',status:'Open',priority:'Medium',sync:'orphan'},
+  {ticket:'PEOPLE-366',employee:'',summary:'Global mobility policy refresh 2026',status:'Open',priority:'Low',sync:'orphan'},
+  {ticket:'GAP',employee:'Peddagolla',summary:'No ticket found for Japan Work Permit case',status:'—',priority:'Medium',sync:'gap'},
+  {ticket:'GAP',employee:'Noh',summary:'No ticket found for J Visa case',status:'—',priority:'Low',sync:'gap'},
+  {ticket:'GAP',employee:'Wang Yuechen',summary:'No ticket found for PERM recruitment start',status:'—',priority:'Medium',sync:'gap'},
+  {ticket:'GAP',employee:'Diallo',summary:'No ticket for PERM PW submission',status:'—',priority:'Medium',sync:'gap'},
+  {ticket:'GAP',employee:'Herau',summary:'No ticket found for PERM Ed & Exp Summary',status:'—',priority:'Low',sync:'gap'},
+];
+
+function visaTag(v) {
+  v=(v||'').toLowerCase();
+  if(v.includes('h-1b')||v.includes('h1b')) return `<span class="vt v-h1b">H-1B</span>`;
+  if(v.includes('tn')||v.includes('e-3')) return `<span class="vt v-tn">${v.includes('e-3')?'E-3':'TN'}</span>`;
+  if(v.includes('o-1')||v.includes('o visa')||v.includes('o1')) return `<span class="vt v-o1">O-1</span>`;
+  if(v.includes('green card')||v.includes('perm')||v.includes('i-140')||v.includes('gc')) return `<span class="vt v-gc">GC/PERM</span>`;
+  if(v.includes('l-1')||v.includes('l1')) return `<span class="vt v-l1">L-1</span>`;
+  if(v.includes('f-opt')||v.includes('f visa')||v.includes('opt')||v.includes('f-1')) return `<span class="vt v-f">F/OPT</span>`;
+  if(v.includes('japan')) return `<span class="vt v-jp">🇯🇵 Japan</span>`;
+  if(v.includes('germany')||v.includes('blue card')||v.includes('schengen')) return `<span class="vt v-de">🇩🇪 DE</span>`;
+  if(v.includes('saudi')||v.includes('b-1')) return `<span class="vt v-sa">🇸🇦 BV</span>`;
+  if(v.includes('uk')) return `<span class="vt v-uk">🇬🇧 UK</span>`;
+  if(v.includes('france')||v.includes('posted worker')||v.includes('sweden')||v.includes('korea')) return `<span class="vt v-eu">🌍 Intl</span>`;
+  if(v.includes('assessment')||v.includes('candidate')||v.includes('pwd')||v.includes('soc')) return `<span class="vt" style="background:rgba(64,77,104,.15);color:var(--muted);border:1px solid rgba(64,77,104,.25)">Assess</span>`;
+  return `<span class="vt" style="background:rgba(64,77,104,.12);color:var(--muted);border:1px solid rgba(64,77,104,.2)">${(v||'—').substring(0,8)}</span>`;
+}
+
+function getType(c) {
+  const v=(c.visa||'').toLowerCase(), co=(c.country||'').toLowerCase();
+  if(v.includes('f visa')||v.includes('f-opt')||v.includes('opt')) return 'f';
+  if(v.includes('green card')||v.includes('perm')||v.includes('i-140')) return 'gc';
+  if(co!=='usa') return 'intl';
+  return 'us';
+}
+
+function renderTracker(filter) {
+  const tbody = document.getElementById('tracker-tbody');
+  let html='';
+  CASES.forEach(c => {
+    const type=getType(c);
+    const subDate=parseDate(c.sub), impDate=parseDate(c.imp);
+    const daysElapsed = subDate ? daysBetween(subDate,TODAY) : null;
+    const daysSubImp = (subDate&&impDate) ? daysBetween(subDate,impDate) : null;
+    const daysToExpiry = c.expiry ? daysBetween(TODAY, parseDate(c.expiry)) : null;
+    const isExpiring = daysToExpiry!==null && daysToExpiry<=90 && daysToExpiry>=0;
+
+    if(filter==='us'&&type!=='us') return;
+    if(filter==='intl'&&type!=='intl') return;
+    if(filter==='gc'&&type!=='gc') return;
+    if(filter==='f'&&type!=='f') return;
+    if(filter==='urgent'&&!c.urgent) return;
+    if(filter==='noimport'&&c.imported) return;
+    if(filter==='expiring'&&!isExpiring) return;
+
+    const ec=daysElapsed>60?'hot':daysElapsed>30?'warn':'';
+    const impCell=c.imp?`<span class="dt ok">${c.imp}</span>`:`<span class="dt hot" style="font-size:9.5px">⚠ No</span>`;
+    const emailCell=c.email?`<span class="dt ok">${c.email}</span>`:`<span class="dt" style="color:var(--muted)">—</span>`;
+    const siHtml=daysSubImp!==null?`<span class="dt ${daysSubImp>3?'ok':''}">${daysSubImp}d</span>`:`<span class="dt" style="color:var(--ghost)">—</span>`;
+    const jiraM=JIRA_DATA.find(j=>j.employee&&j.sync==='matched'&&c.name.toLowerCase().includes(j.employee.toLowerCase()));
+    const jiraHtml=jiraM?`<span style="font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--teal)">${jiraM.ticket}</span>`:`<span style="color:var(--muted);font-size:9.5px">—</span>`;
+    let expiryHtml='<span style="color:var(--muted);font-size:9px">—</span>';
+    if(c.expiry){
+      const ec2=daysToExpiry<30?'hot':daysToExpiry<90?'warn':'ok';
+      expiryHtml=`<span class="dt ${ec2}" style="font-size:9.5px">${c.expiry}<br><span style="font-size:8.5px">${daysToExpiry}d</span></span>`;
+    }
+    const flagHtml=c.flag?`<span class="fl ${c.urgent?'fr':'fo'}" style="font-size:10px">⚑ ${c.flag}</span>`:`<span class="fl fd">—</span>`;
+    const ctag=c.counsel==='Milstein'?`<span class="ctag" style="color:var(--orange)">${c.counsel}</span>`:`<span class="ctag">${c.counsel}</span>`;
+
+    html+=`<tr>
+      <td><div class="en">${c.name}</div></td>
+      <td>${visaTag(c.visa)}</td>
+      <td><span class="dt" style="font-size:10px">${c.country}</span></td>
+      <td><span class="dt">${c.sub||'—'}</span></td>
+      <td>${impCell}</td>
+      <td>${emailCell}</td>
+      <td><span class="dt ${ec}">${daysElapsed!==null?daysElapsed+'d':'—'}</span></td>
+      <td>${siHtml}</td>
+      <td>${expiryHtml}</td>
+      <td>${jiraHtml}</td>
+      <td><span class="dt" style="font-size:10px">${c.start||'—'}</span></td>
+      <td>${ctag}</td>
+      <td><span style="font-size:10.5px;color:var(--dim)">${c.notes||'—'}</span></td>
+      <td>${flagHtml}</td>
+    </tr>`;
+  });
+  tbody.innerHTML=html||`<tr><td colspan="14" style="text-align:center;padding:20px;color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:11px">No cases match this filter</td></tr>`;
+}
+
+function renderExpiry() {
+  const grid=document.getElementById('expiry-grid');
+  const items=[
+    {name:'Yash Taneja',visa:'France Posted Worker',expiry:'3/22/2026',action:'Assignment ends — confirm return'},
+    {name:'Sumanth Kandala',visa:'Korea BV',expiry:'4/22/2026',action:'Short-stay — verify return date'},
+    {name:'Sudhir Dhankhar',visa:'Japan BV',expiry:'5/8/2026',action:'90-day BV limit — track travel'},
+    {name:'Venkata Kosuru',visa:'Germany Schengen',expiry:'5/12/2026',action:'Schengen 90d — verify days used'},
+    {name:'Shivam Gupta',visa:'Japan BV',expiry:'6/4/2026',action:'BV expires — book return'},
+    {name:'Ciara Ward',visa:'France Posted Worker',expiry:'6/5/2026',action:'3-month assignment ends'},
+    {name:'Deepika Giridhar',visa:'F-OPT',expiry:'6/30/2026',action:'Last H-1B lottery — OPT expires'},
+    {name:'Rawisara Lohanimit',visa:'F-OPT',expiry:'7/13/2026',action:'OPT expires — H-1B lottery registered?'},
+    {name:'Kishan Gollapudi',visa:'H-1B Extension',expiry:'7/1/2026',action:'File extension NOW — 113d remaining'},
+    {name:'Anderson Vankalaya',visa:'Germany Assignment',expiry:'7/31/2026',action:'Rotation ends — evaluate extension'},
+    {name:'Muhammad Harris',visa:'TN Visa',expiry:'2/10/2027',action:'Renew 60d before expiry'},
+    {name:'Matthew Chow',visa:'TN Visa',expiry:'1/27/2027',action:'Renew 60d before expiry'},
+    {name:'Hard Shah',visa:'TN Visa',expiry:'1/27/2027',action:'Renew 60d before expiry'},
+    {name:'Alejandra Morales Velez',visa:'TN Visa',expiry:'2/13/2027',action:'Renew 60d before expiry'},
+    {name:'Michael Lin',visa:'Japan Work Visa',expiry:'3/9/2027',action:'1yr visa — renew at 9mo mark'},
+    {name:'Sahithi Kalva',visa:'H-1B',expiry:'1/31/2029',action:'3yr approval — renewal Jan 2029'},
+    {name:'Taekyong Sung',visa:'O-1',expiry:'2/25/2029',action:'3yr approval — renewal Feb 2029'},
+    {name:'Nirav Mehta',visa:'H-1B',expiry:'3/5/2029',action:'3yr approval — renewal Mar 2029'},
+    // unknowns
+    {name:'Oleksii Bidnichenko',visa:'H-1B (RFE pending)',expiry:'',action:'Pull from Workday — RFE may affect validity'},
+    {name:'Hyung Jin Park',visa:'O-1 (pending)',expiry:'',action:'Add expiry once approved'},
+    {name:'Sean Kim',visa:'H-1B Transfer',expiry:'',action:'Pull current expiry from Workday'},
+    {name:'Jason Zhu',visa:'Japan COE',expiry:'',action:'COE not issued yet'},
+    {name:'Bhargav Deshpande',visa:'O-1 (in progress)',expiry:'',action:'Pending — add once issued'},
+  ];
+
+  let html=''; let expiringCount=0; let critNames=[];
+  items.forEach(item=>{
+    const d=parseDate(item.expiry);
+    const daysLeft=d?daysBetween(TODAY,d):null;
+    let tier='exp-unknown', count='Unknown', barW=0, barC='var(--muted)';
+    if(daysLeft!==null){
+      if(daysLeft<0){tier='exp-critical';count='EXPIRED';barW=100;barC='var(--red)';}
+      else if(daysLeft<=30){tier='exp-critical';count=daysLeft+'d';barW=100;barC='var(--red)';expiringCount++;critNames.push(item.name);}
+      else if(daysLeft<=90){tier='exp-urgent';count=daysLeft+'d';barW=75;barC='var(--orange)';expiringCount++;}
+      else if(daysLeft<=180){tier='exp-warn';count=daysLeft+'d';barW=35;barC='var(--yellow)';}
+      else{tier='exp-ok';count=daysLeft+'d';barW=10;barC='var(--green)';}
+    }
+    html+=`<div class="exp-card ${tier}">
+      <div class="exp-name">${item.name}</div>
+      <div class="exp-type">${item.visa}</div>
+      <div class="exp-count">${count}</div>
+      <div class="exp-bar-wrap"><div class="exp-bar" style="width:${barW}%;background:${barC}"></div></div>
+      <div class="exp-date">${item.expiry?'Expires '+item.expiry:'⚠ Date unknown'}</div>
+      <div class="exp-action">${item.action}</div>
+    </div>`;
+  });
+  grid.innerHTML=html;
+  document.getElementById('kpi-exp-v').textContent=expiringCount;
+  document.getElementById('kpi-exp-n').innerHTML=critNames.length?`<strong>${critNames.slice(0,2).join(' · ')}${critNames.length>2?' +'+(critNames.length-2):''}</strong>`:`<strong>${expiringCount}</strong> cases within 90 days`;
+}
+
+function renderJira() {
+  const tbody=document.getElementById('jira-tbody');
+  let html='';
+  JIRA_DATA.forEach(j=>{
+    const sc=j.sync==='matched'?'js-m':j.sync==='orphan'?'js-o':'js-g';
+    const sl=j.sync==='matched'?'✓ Matched':j.sync==='orphan'?'⚠ Orphaned':'✗ Gap';
+    const pc=j.priority==='Highest'||j.priority==='High'?'var(--red)':j.priority==='Medium'?'var(--yellow)':'var(--muted)';
+    const tick=j.ticket==='GAP'?`<span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--red)">GAP</span>`:`<span class="jira-ticket">${j.ticket}</span>`;
+    html+=`<tr>
+      <td>${tick}</td>
+      <td><span style="font-size:11.5px;color:var(--text)">${j.employee||'<span style="color:var(--muted)">—</span>'}</span></td>
+      <td><span style="font-size:11px;color:var(--dim)">${j.summary}</span></td>
+      <td><span class="jpill">${j.status}</span></td>
+      <td><span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:${pc}">${j.priority}</span></td>
+      <td><span class="jsync ${sc}">${sl}</span></td>
+    </tr>`;
+  });
+  tbody.innerHTML=html;
+}
+
+function filterTable(f,el){
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
+  el.classList.add('on');
+  renderTracker(f);
+  // auto-switch to tracker tab
+  document.querySelectorAll('.card .tab').forEach(t=>t.classList.remove('on'));
+  document.querySelectorAll('.card .tp').forEach(p=>p.classList.remove('on'));
+  const tt=document.querySelector('[onclick*="switchTab(\'tracker\'"]');
+  if(tt)tt.classList.add('on');
+  document.getElementById('tp-tracker').classList.add('on');
+}
+
+function switchTab(id,el){
+  el.closest('.card').querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  el.closest('.card').querySelectorAll('.tp').forEach(p=>p.classList.remove('on'));
+  el.classList.add('on');
+  document.getElementById('tp-'+id).classList.add('on');
+}
+
+// ── INTERNATIONAL DATA ────────────────────────────────
+const INTL_DATA = [
+  // Japan
+  {country:'Japan',flag:'🇯🇵',vtClass:'v-jp',name:'Zhu, Jason M.',visa:'Japan COE',connect:'FC#10032170',statusClass:'s-urg',status:'URGENT',counsel:'Fragomen (JP)',updated:'Mar 6',noteClass:'fr',note:'⚑ No expedite · start date at risk'},
+  {country:'Japan',flag:'🇯🇵',vtClass:'v-jp',name:'Zhang, Jenny Lian',visa:'Japan COE',connect:'FC#10174928',statusClass:'s-pen',status:'Under Review',counsel:'TGA (JP)',updated:'Mar 9',noteClass:'fd',note:'—'},
+  {country:'Japan',flag:'🇯🇵',vtClass:'v-jp',name:'Lin, Michael (Ping Hua)',visa:'Japan Work',connect:'FC#10322871',statusClass:'s-pre',status:'Initiated Mar 10',counsel:'Fragomen (JP)',updated:'Today',noteClass:'fy',note:'AOS pending — cannot travel'},
+  {country:'Japan',flag:'🇯🇵',vtClass:'v-jp',name:'Dhankhar, Sudhir',visa:'Japan BV',connect:'—',statusClass:'s-act',status:'In Progress',counsel:'Fragomen',updated:'Feb 9',noteClass:'fd',note:'First email Feb 9'},
+  {country:'Japan',flag:'🇯🇵',vtClass:'v-jp',name:'Gupta, Shivam Kranti',visa:'Japan BV',connect:'—',statusClass:'s-act',status:'In Progress',counsel:'Fragomen',updated:'Mar 4',noteClass:'fd',note:'—'},
+  // Germany
+  {country:'Germany',flag:'🇩🇪',vtClass:'v-de',name:'Ji, Mabel (MJ)',visa:'Germany D-Visa',connect:'FC#10222241',statusClass:'s-act',status:'In Progress',counsel:'Fragomen (DE)',updated:'Mar 9',noteClass:'fd',note:'German form handled'},
+  {country:'Germany',flag:'🇩🇪',vtClass:'v-de',name:'Yang, Jingyi',visa:'Blue Card',connect:'—',statusClass:'s-don',status:'Approved ✓',counsel:'Fragomen (DE)',updated:'Mar 6',noteClass:'fg',note:'Blue Card issued'},
+  {country:'Germany',flag:'🇩🇪',vtClass:'v-de',name:'Hussain, Kazim',visa:'Blue Card',connect:'—',statusClass:'s-act',status:'In Progress',counsel:'Fragomen',updated:'Jan 20',noteClass:'fd',note:'—'},
+  {country:'Germany',flag:'🇩🇪',vtClass:'v-de',name:'Vankalaya, Anderson',visa:'Assignment',connect:'—',statusClass:'s-act',status:'In Progress',counsel:'Fragomen',updated:'Nov 19',noteClass:'fd',note:'US payroll · thru Jul 2026'},
+  {country:'Germany',flag:'🇩🇪',vtClass:'v-de',name:'Vandermolen, Venkata',visa:'Schengen',connect:'—',statusClass:'s-stl',status:'Stalled — no email',counsel:'Fragomen',updated:'Feb 13',noteClass:'fo',note:'⚑ No first email sent'},
+  {country:'Germany',flag:'🇩🇪',vtClass:'v-de',name:'Peddagolla, Balakrishna',visa:'Work Permit',connect:'—',statusClass:'s-act',status:'In Progress',counsel:'Fragomen',updated:'Jan 6',noteClass:'fd',note:'Germany rotation'},
+  // Saudi Arabia
+  {country:'Saudi Arabia',flag:'🇸🇦',vtClass:'v-sa',name:'Zaidi, Abdullah',visa:'Business Visitor',connect:'FC#10273894',statusClass:'s-act',status:'Docs Posted',counsel:'Fragomen (SA)',updated:'Mar 6',noteClass:'fd',note:'—'},
+  {country:'Saudi Arabia',flag:'🇸🇦',vtClass:'v-sa',name:'Moraru, Alex',visa:'Business Visitor',connect:'FC#10273814',statusClass:'s-act',status:'Docs Posted',counsel:'Fragomen (SA)',updated:'Mar 6',noteClass:'fd',note:'—'},
+  {country:'Saudi Arabia',flag:'🇸🇦',vtClass:'v-sa',name:'Curtsinger, Mark',visa:'Business Visitor',connect:'FC#10273787',statusClass:'s-pen',status:'Pending · Ramadan',counsel:'Fragomen (SA)',updated:'Mar 9',noteClass:'fy',note:'Ramadan delays'},
+  {country:'Saudi Arabia',flag:'🇸🇦',vtClass:'v-sa',name:'Burdge, Joe',visa:'Business Visitor',connect:'FC#10273892',statusClass:'s-pen',status:'Pending · Ramadan',counsel:'Fragomen (SA)',updated:'Mar 9',noteClass:'fy',note:'Ramadan delays'},
+  {country:'Saudi Arabia',flag:'🇸🇦',vtClass:'v-sa',name:'Marien, Daniel',visa:'Business Visitor',connect:'FC#10273879',statusClass:'s-pen',status:'Pending',counsel:'Fragomen (SA)',updated:'Mar 9',noteClass:'fy',note:'Ramadan delays'},
+  {country:'Saudi Arabia',flag:'🇸🇦',vtClass:'v-sa',name:'Hantsbarger, Jon',visa:'Business Visitor',connect:'FC#10273815',statusClass:'s-pen',status:'Pending',counsel:'Fragomen (SA)',updated:'Mar 5',noteClass:'fd',note:'—'},
+  {country:'Saudi Arabia',flag:'🇸🇦',vtClass:'v-sa',name:'Lu, Mabel',visa:'Business Visitor',connect:'FC#10273836',statusClass:'s-rfe',status:'Rejected',counsel:'Fragomen (SA)',updated:'Mar 8',noteClass:'fr',note:'⚑ SA rejections rising'},
+  // France
+  {country:'France',flag:'🇫🇷',vtClass:'v-eu',name:'Ward, Ciara',visa:'Posted Worker',connect:'FC#10316893',statusClass:'s-pre',status:'Initiated Mar 5',counsel:'Fragomen (FR)',updated:'Mar 9',noteClass:'fd',note:'US Citizen — Stellantis office'},
+  {country:'France',flag:'🇫🇷',vtClass:'v-eu',name:'Taneja, Yash',visa:'Posted Worker',connect:'—',statusClass:'s-act',status:'In Progress',counsel:'Fragomen',updated:'Dec 22',noteClass:'fd',note:'—'},
+  // UK
+  {country:'UK',flag:'🇬🇧',vtClass:'v-uk',name:'Najork, Magdalena',visa:'Family In-Line',connect:'FC#10273675',statusClass:'s-act',status:'Translations in Progress',counsel:'Fragomen (UK)',updated:'Mar 9',noteClass:'fd',note:'Spousal visa for Max Najork'},
+  {country:'UK',flag:'🇬🇧',vtClass:'v-uk',name:'Bursch, Jackson',visa:'UK Pending',connect:'FC#10102663',statusClass:'s-act',status:'In Progress',counsel:'Fragomen (UK)',updated:'Dec 29',noteClass:'fd',note:'—'},
+  // Korea
+  {country:'Korea',flag:'🇰🇷',vtClass:'',name:'Kandala, Sumanth',visa:'Business Visitor',connect:'—',statusClass:'s-act',status:'In Progress',counsel:'Fragomen',updated:'Jan 22',noteClass:'fd',note:'First email Jan 22'},
+  // Sweden
+  {country:'Sweden',flag:'🇸🇪',vtClass:'v-eu',name:'Mughal, Arsalan',visa:'BV Letter',connect:'—',statusClass:'s-pre',status:'Initiated Feb 17',counsel:'Fragomen',updated:'Feb 17',noteClass:'fd',note:'—'},
+];
+
+const COUNTRY_ACCENT = {
+  'Japan':        {bg:'rgba(212,80,240,.07)',  border:'rgba(212,80,240,.2)',  dot:'var(--pink)'},
+  'Germany':      {bg:'rgba(245,124,53,.07)',  border:'rgba(245,124,53,.2)',  dot:'var(--orange)'},
+  'Saudi Arabia': {bg:'rgba(212,164,85,.07)',  border:'rgba(212,164,85,.2)',  dot:'var(--sand)'},
+  'France':       {bg:'rgba(77,142,245,.07)',  border:'rgba(77,142,245,.2)',  dot:'var(--blue)'},
+  'UK':           {bg:'rgba(240,69,69,.06)',   border:'rgba(240,69,69,.18)',  dot:'var(--red)'},
+  'Korea':        {bg:'rgba(245,197,32,.06)',  border:'rgba(245,197,32,.18)', dot:'var(--yellow)'},
+  'Sweden':       {bg:'rgba(31,212,160,.06)',  border:'rgba(31,212,160,.18)', dot:'var(--green)'},
+};
+
+function renderIntl() {
+  const container = document.getElementById('intl-country-view');
+  // group by country, preserve order
+  const grouped = {};
+  INTL_DATA.forEach(r => {
+    if (!grouped[r.country]) grouped[r.country] = [];
+    grouped[r.country].push(r);
+  });
+
+  let html = '';
+  Object.entries(grouped).forEach(([country, rows]) => {
+    const ac = COUNTRY_ACCENT[country] || {bg:'rgba(64,77,104,.06)',border:'rgba(64,77,104,.2)',dot:'var(--muted)'};
+    const urgentCount = rows.filter(r => r.statusClass==='s-urg'||r.statusClass==='s-rfe'||r.statusClass==='s-stl').length;
+    const urgentBadge = urgentCount ? `<span style="font-family:'JetBrains Mono',monospace;font-size:8.5px;background:rgba(240,69,69,.12);border:1px solid rgba(240,69,69,.25);color:var(--red);padding:1px 6px;border-radius:3px;margin-left:4px">${urgentCount} urgent</span>` : '';
+
+    const rowsHtml = rows.map(r => {
+      const vtStyle = r.vtClass
+        ? `class="vt ${r.vtClass}"`
+        : `class="vt" style="background:rgba(245,197,32,.1);color:var(--yellow);border:1px solid rgba(245,197,32,.2)"`;
+      return `<tr>
+        <td><div class="en">${r.name}</div></td>
+        <td><span ${vtStyle}>${r.visa}</span></td>
+        <td><span class="dt" style="font-size:10px">${r.connect}</span></td>
+        <td><span class="sp ${r.statusClass}">${r.status}</span></td>
+        <td><span class="ctag">${r.counsel}</span></td>
+        <td><span class="dt">${r.updated}</span></td>
+        <td><span class="fl ${r.noteClass}" style="font-size:10.5px">${r.note}</span></td>
+      </tr>`;
+    }).join('');
+
+    html += `
+      <div style="background:${ac.bg};border:1px solid ${ac.border};border-radius:7px;overflow:hidden">
+        <div style="display:flex;align-items:center;gap:8px;padding:9px 14px;border-bottom:1px solid ${ac.border}">
+          <span style="font-size:15px">${rows[0].flag}</span>
+          <span style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--text)">${country}</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:9px;background:var(--s2);border:1px solid var(--b2);color:var(--muted);padding:1px 6px;border-radius:20px">${rows.length} case${rows.length>1?'s':''}</span>
+          ${urgentBadge}
+        </div>
+        <table style="width:100%;border-collapse:collapse">
+          <thead>
+            <tr>
+              <th style="font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:6px 12px;text-align:left;border-bottom:1px solid ${ac.border};background:transparent;white-space:nowrap">Employee</th>
+              <th style="font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:6px 12px;text-align:left;border-bottom:1px solid ${ac.border};background:transparent;white-space:nowrap">Visa</th>
+              <th style="font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:6px 12px;text-align:left;border-bottom:1px solid ${ac.border};background:transparent;white-space:nowrap">Connect #</th>
+              <th style="font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:6px 12px;text-align:left;border-bottom:1px solid ${ac.border};background:transparent;white-space:nowrap">Status</th>
+              <th style="font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:6px 12px;text-align:left;border-bottom:1px solid ${ac.border};background:transparent;white-space:nowrap">Counsel</th>
+              <th style="font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:6px 12px;text-align:left;border-bottom:1px solid ${ac.border};background:transparent;white-space:nowrap">Updated</th>
+              <th style="font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:6px 12px;text-align:left;border-bottom:1px solid ${ac.border};background:transparent;white-space:nowrap">Note</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      </div>`;
+  });
+
+  container.innerHTML = html;
+
+  // style tbody trs
+  container.querySelectorAll('tbody tr').forEach(tr => {
+    tr.style.borderBottom = '1px solid rgba(255,255,255,.04)';
+    tr.style.transition = 'background .12s';
+    tr.style.cursor = 'pointer';
+    tr.querySelectorAll('td').forEach(td => { td.style.padding = '8px 12px'; td.style.verticalAlign = 'middle'; });
+    tr.addEventListener('mouseenter', () => tr.style.background = 'rgba(255,255,255,.03)');
+    tr.addEventListener('mouseleave', () => tr.style.background = '');
+  });
+}
+
+let currentSearch = '';
+
+function searchTracker(val) {
+  currentSearch = val.toLowerCase().trim();
+  applyTrackerFilter();
+  const clearBtn = document.getElementById('search-clear');
+  clearBtn.style.display = currentSearch ? 'block' : 'none';
+}
+
+function clearSearch() {
+  document.getElementById('tracker-search').value = '';
+  currentSearch = '';
+  applyTrackerFilter();
+  document.getElementById('search-clear').style.display = 'none';
+  document.getElementById('search-count').textContent = '';
+}
+
+function applyTrackerFilter() {
+  const rows = document.querySelectorAll('#tracker-tbody tr');
+  let visible = 0;
+  rows.forEach(row => {
+    if (!currentSearch) {
+      row.style.display = '';
+      visible++;
+      return;
+    }
+    const text = row.textContent.toLowerCase();
+    if (text.includes(currentSearch)) {
+      row.style.display = '';
+      visible++;
+    } else {
+      row.style.display = 'none';
+    }
+  });
+  const countEl = document.getElementById('search-count');
+  if (currentSearch) {
+    countEl.textContent = visible + ' result' + (visible !== 1 ? 's' : '');
+  } else {
+    countEl.textContent = '';
+  }
+}
+
+renderTracker('all');
+renderExpiry();
+renderJira();
+renderIntl();
+</script>
+</body>
+</html>
